@@ -20,7 +20,7 @@ corepack pnpm test:e2e     # 浏览器功能与定稿视觉对照
 corepack pnpm preview     # 预览 dist/
 ```
 
-SEO、服务、联系、视频与隐私数据在 `src/data/site.ts`；首页介绍在 `src/components/Navigation.astro`，页脚入口在 `src/components/Footer.astro`，备案规则在 `src/lib/domains.ts`。页脚版本在开发服务启动或构建时注入，不在浏览器请求 GitHub。无 JavaScript 时仍可阅读首页介绍和访问静态链接。
+SEO、服务、联系、视频与隐私数据在 `src/data/site.ts`；`src/lib/discovery.ts` 生成 `/robots.txt`、`/sitemap.xml`、`/llms.txt` 与主页 JSON-LD。sitemap.xml 只含本站首页和隐私页；旧版 sitemap.txt 保留原样，不作为爬虫 sitemap 声明。首页介绍在 `src/components/Navigation.astro`，页脚入口在 `src/components/Footer.astro`，备案规则在 `src/lib/domains.ts`。页脚版本在开发服务启动或构建时注入，不在浏览器请求 GitHub。无 JavaScript 时仍可阅读首页介绍和访问静态链接。
 
 ## 设计与部署
 

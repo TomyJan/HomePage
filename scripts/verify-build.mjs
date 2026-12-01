@@ -13,8 +13,29 @@ for (const file of [
   'ads.txt',
   'sitemap.txt',
   'robots.txt',
+  'sitemap.xml',
+  'llms.txt',
 ])
   assert((await stat(`dist/${file}`)).isFile(), `Missing ${file}`);
+const robots = await readFile('dist/robots.txt', 'utf8');
+assert(robots.includes('Sitemap: https://www.tomys.top/sitemap.xml'));
+assert(!robots.includes('Sitemap: https://www.tomys.top/sitemap.txt'));
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+assert(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
+const sitemapUrls = Array.from(
+  sitemap.matchAll(/<loc>(.*?)<\/loc>/g),
+  (match) => match[1],
+);
+assert.deepEqual(sitemapUrls, [
+  'https://www.tomys.top/',
+  'https://www.tomys.top/privacy.html',
+]);
+assert(!sitemap.includes('<lastmod>'));
+const llms = await readFile('dist/llms.txt', 'utf8');
+assert(llms.startsWith('# 荼蘼 TomyJan\n'));
+assert(llms.includes('[隐私政策](https://www.tomys.top/privacy.html)'));
+assert(llms.includes('[博客](https://blog.tomys.top/)'));
+assert(llms.includes('[TomyJan API](https://api.tomys.top/)'));
 const frozen = JSON.parse(
   await readFile('docs/design/frozen-sha256.json', 'utf8'),
 );

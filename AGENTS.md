@@ -18,7 +18,7 @@
 - 保留整个页面的原生右键菜单，不得用 `contextmenu.preventDefault()` 拦截页面或空白背景。背景视频通过 `inert`、指针隔离与透明交互表面退出原生媒体命中，保留自定义控制及画中画、远程播放等元素级限制。
 - 加载壳必须先显示，最短 1200ms，字体最多等待 1800ms；视频、图片、文章 API、统计不能阻塞入场。兼顾减少动态效果、键盘、触屏和外部资源失败。
 - 备案分类和域名匹配集中于 `src/lib/domains.ts`，不能给其他域名借用备案号。版本在启动/构建时注入，不能在浏览器查 GitHub。
-- `src/data/site.ts` 管理 SEO、服务、联系、视频池、外部运行资源及隐私数据；首页介绍在 `Navigation.astro`，页脚入口在 `Footer.astro`，备案规则与链接在 `src/lib/domains.ts`，正式主域在 `astro.config.mjs`。新 UI 优先使用原生语义 HTML、CSS、Web Animations，保持静态输出，不添加 SSR 或 React/Vue 运行时。
+- `src/data/site.ts` 管理主站与隐私页 SEO 元信息、服务、联系、视频池、外部运行资源及隐私数据；`src/lib/discovery.ts` 生成 robots.txt、sitemap.xml、llms.txt 和主页 JSON-LD。首页介绍在 `Navigation.astro`，页脚入口在 `Footer.astro`，备案规则与链接在 `src/lib/domains.ts`，正式主域在 `astro.config.mjs`。新 UI 优先使用原生语义 HTML、CSS、Web Animations，保持静态输出，不添加 SSR 或 React/Vue 运行时。
 - 官网标题和描述由 `src/data/site.ts#siteMetadata` 统一提供，使用客观的个人主页、官方网站、博客与服务导航介绍，保持 description、Open Graph 和主域 canonical 一致。
 - 隐藏模式的悬停状态只从真实指针事件记录，不能用兼容 `:hover` 推断触屏悬停。媒体重试位置须跨越自动恢复失败终态保存，成功重载后再释放。
 - 无 JavaScript 时仍显示可访问的介绍和静态链接；加载交互门禁仅在脚本执行时启用，`noscript` 覆盖规则不得被后续全局样式抵消。

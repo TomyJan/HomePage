@@ -21,31 +21,32 @@ MiSans 仅加载主页实际使用的 400、500 字重；主页在 HTML 中预�
 
 ## 代码地图
 
-| 路径                                | 职责                                             |
-| ----------------------------------- | ------------------------------------------------ |
-| `src/pages/index.astro`             | 构建完整主页 HTML，加载主页交互模块              |
-| `src/components/Favicon.astro`      | 直接引用 CDN 图片的静态 favicon 链接             |
-| `src/lib/icons.ts`                  | 图标语义映射、构建时读取 SVG 与许可              |
-| `src/components/Icons.astro`        | 输出内联 SVG symbol，供全站图标引用              |
-| `src/components/Navigation.astro`   | 首页介绍和四个内容面板的 HTML                    |
-| `src/components/TextBackdrop.astro` | 正文轮廓合并、柔化和单次着色的共用 SVG 滤镜      |
-| `src/components/Footer.astro`       | 版本、站点地图、服务状态和隐私入口               |
-| `src/components/`                   | 图标、子卡片、媒体栏、加载壳与共用政策正文       |
-| `src/data/site.ts`                  | SEO、服务、联系、视频池、外部运行资源与隐私数据  |
-| `src/styles/home.css`               | 复用定稿的全局样式、响应式和动画                 |
-| `src/styles/privacy.css`            | 政策弹窗、独立政策页与底部告知样式               |
-| `src/styles/elevation.css`          | 弹出式与悬浮表面共用的标准、紧凑四周阴影         |
-| `src/scripts/navigation.ts`         | 面板过渡、尺寸与滚动指示                         |
-| `src/scripts/blog.ts`               | 懒加载、分页、重试、固定底部链接                 |
-| `src/scripts/footer.ts`             | 域名备案渲染、popup 与动态收纳                   |
-| `src/scripts/media.ts`              | 媒体按钮状态与隐藏 UI 模式                       |
-| `src/scripts/video.ts`              | 单视频播放意图、实际帧显示与有限错误恢复         |
-| `src/scripts/boot.ts`               | 首次绘制后启动字体、视频与兜底图，控制 UI 入场   |
-| `src/scripts/privacy.ts`            | 告知版本、跨标签同步和政策弹窗                   |
-| `src/scripts/origin.ts`             | HostLoc 自定义提示                               |
-| `src/lib/`                          | 可独立测试的域名、收纳、时间、文章校验和版本规则 |
-| `public/`                           | 原样复制到静态输出的爬虫与兼容资源               |
-| `docs/design/`                      | 最终规格与已确认设计快照                         |
+| 路径                                | 职责                                                                |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| `src/pages/index.astro`             | 构建完整主页 HTML，加载主页交互模块                                 |
+| `src/components/Favicon.astro`      | 直接引用 CDN 图片的静态 favicon 链接                                |
+| `src/lib/icons.ts`                  | 图标语义映射、构建时读取 SVG 与许可                                 |
+| `src/components/Icons.astro`        | 输出内联 SVG symbol，供全站图标引用                                 |
+| `src/components/Navigation.astro`   | 首页介绍和四个内容面板的 HTML                                       |
+| `src/components/TextBackdrop.astro` | 正文轮廓合并、柔化和单次着色的共用 SVG 滤镜                         |
+| `src/components/Footer.astro`       | 版本、站点地图、服务状态和隐私入口                                  |
+| `src/components/`                   | 图标、子卡片、媒体栏、加载壳与共用政策正文                          |
+| `src/data/site.ts`                  | 主站与隐私页 SEO 元信息、服务、联系、视频池、外部运行资源与隐私数据 |
+| `src/lib/discovery.ts`              | robots、XML sitemap、llms.txt 与主页 JSON-LD 的静态生成数据         |
+| `src/styles/home.css`               | 复用定稿的全局样式、响应式和动画                                    |
+| `src/styles/privacy.css`            | 政策弹窗、独立政策页与底部告知样式                                  |
+| `src/styles/elevation.css`          | 弹出式与悬浮表面共用的标准、紧凑四周阴影                            |
+| `src/scripts/navigation.ts`         | 面板过渡、尺寸与滚动指示                                            |
+| `src/scripts/blog.ts`               | 懒加载、分页、重试、固定底部链接                                    |
+| `src/scripts/footer.ts`             | 域名备案渲染、popup 与动态收纳                                      |
+| `src/scripts/media.ts`              | 媒体按钮状态与隐藏 UI 模式                                          |
+| `src/scripts/video.ts`              | 单视频播放意图、实际帧显示与有限错误恢复                            |
+| `src/scripts/boot.ts`               | 首次绘制后启动字体、视频与兜底图，控制 UI 入场                      |
+| `src/scripts/privacy.ts`            | 告知版本、跨标签同步和政策弹窗                                      |
+| `src/scripts/origin.ts`             | HostLoc 自定义提示                                                  |
+| `src/lib/`                          | 可独立测试的域名、收纳、时间、文章校验和版本规则                    |
+| `public/`                           | 原样复制到静态输出的 ads.txt、旧版 sitemap.txt 等兼容资源           |
+| `docs/design/`                      | 最终规格与已确认设计快照                                            |
 
 版本由 `src/lib/version.ts#resolveRevision` 统一解析，Astro 配置在启动/构建时通过 Vite 注入，产物校验脚本复用同一规则：先取 checkout 的完整 SHA；Git 不可用时依次接受 `SITE_REVISION`、`GITHUB_SHA`、`CI_COMMIT_SHA`、`COMMIT_SHA`，均要求完整 40 位十六进制。没有有效版本就拒绝构建或校验；产物中的提交地址必须与解析结果一致。开发中提交代码后重启开发服务更新版本。
 
@@ -65,7 +66,7 @@ corepack pnpm exec playwright install chromium
 corepack pnpm test:e2e
 ```
 
-`verify` 依次执行 Prettier、Astro/TypeScript 检查、单元测试、静态构建和产物检查。产物检查校验冻结设计摘要、版本、四个静态页面（首页、404、付款跳转与隐私政策）、旧跳转、单视频元素与客户端脚本 gzip 预算（25 kB）。CSS 内联以保证加载壳立即绘制；主页客户端脚本应保持轻量。
+`verify` 依次执行 Prettier、Astro/TypeScript 检查、单元测试、静态构建和产物检查。产物检查校验冻结设计摘要、版本、四个静态页面（首页、404、付款跳转与隐私政策）、`robots.txt`、`sitemap.xml`、`llms.txt`、旧跳转、单视频元素与客户端脚本 gzip 预算（25 kB）。CSS 内联以保证加载壳立即绘制；主页客户端脚本应保持轻量。
 
 浏览器测试先构建真实 `dist/`，用测试专用静态服务验证。外部网络由视频、文章 API 与图片夹具替代，阻止真实统计；部分媒体故障时序通过受控 MediaError 和 Promise 注入，实际加载、定位与解码仍由 Chromium 执行。无运行时测试开关或生产调试接口，测试工具不进入 `dist/`。
 
@@ -89,7 +90,9 @@ Dependabot 的 npm 生态（包括 pnpm）每日检查，Actions 每周检查；
 
 异常恢复需要同时覆盖成功的自动重载与自动重载耗尽后的手动重试，后者仍须保留中断前的位置。触屏休眠回归必须直接触摸隐藏按钮后等待，不得先触摸背景绕开首次进入状态。无脚本回归使用真正关闭 JavaScript 的浏览器上下文，检查正文、可点击链接和键盘焦点；仅检查 HTML 包含 `noscript` 不足以验证降级。
 
-网页标题与描述由 `siteMetadata` 提供，并同步到 Open Graph。canonical 使用 `astro.config.mjs#site`；调整正式主域时一并核对元信息输出。冻结原型中的历史标题与描述不随 SEO 文案更新。
+主页标题与描述由 `siteMetadata` 提供，隐私页元信息由 `privacyMetadata` 提供；两页均输出中文语言声明、独立 canonical 与描述。主页 Open Graph 和 WebSite/Person JSON-LD 仅使用可见名称、描述、头像和 GitHub 链接。canonical 主域来自 `astro.config.mjs#site`；调整正式主域时一并核对生成文件及元信息。冻结原型中的历史标题与描述不随 SEO 文案更新。
+
+`src/pages/robots.txt.ts`、`sitemap.xml.ts` 与 `llms.txt.ts` 在 Astro 静态构建时生成根路径资源。`robots.txt` 为公开内容及渲染资源保留允许规则，并分别列出官方文档中的 AI 搜索、训练与用户触发读取 token；当前规则延续原有 `User-agent: * Allow: /`，因此训练抓取仍被允许。用户触发读取由各服务商按自身说明处理，robots.txt 不是访问控制。`sitemap.xml` 只列本站首页与可索引隐私页，不含 404 或付款页，也不写没有可靠来源的 `lastmod`。`llms.txt` 从站点元信息、服务与联系数据生成，并链接到独立博客及其站点地图。保留 `public/sitemap.txt` 原文，但它含跨域 URL，不作为本项目 sitemap 声明。
 
 卡片组阴影由 `.tiles::before` 的独立圆角实心背景柔化一次生成，不对多个卡片的渲染结果做投影，因而不会随卡片密度叠黑。独立像素回归在平坦白色场景中采样核心区上、中、下间隙，检查透明度一致且轻量、衰减从卡片组边界内侧开始、外缘仅有很淡的尾部并自然消失、正常页脚空白无暗斑；同时采样四个导航按钮外缘，保证投影比卡片衬底更浅。这样可避免仅复制视觉快照时把叠加和硬边问题一起复制。右键回归使用真实鼠标操作，确认普通模式、隐藏 UI 与控制栏休眠时的右键事件均未取消且不命中视频，同时验证媒体属性、自定义按钮、正文和普通链接菜单。
 

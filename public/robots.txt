@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://www.tomys.top/sitemap.txt

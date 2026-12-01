@@ -32,9 +32,20 @@ beforeEach(() => {
     'privacy.html',
     'ads.txt',
     'sitemap.txt',
-    'robots.txt',
   ])
     writeFileSync(join(archive, 'dist', name), 'fixture');
+  writeFileSync(
+    join(archive, 'dist', 'robots.txt'),
+    'User-agent: *\nAllow: /\nSitemap: https://www.tomys.top/sitemap.xml\n',
+  );
+  writeFileSync(
+    join(archive, 'dist', 'sitemap.xml'),
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.tomys.top/</loc></url><url><loc>https://www.tomys.top/privacy.html</loc></url></urlset>',
+  );
+  writeFileSync(
+    join(archive, 'dist', 'llms.txt'),
+    '# 荼蘼 TomyJan\n\n[隐私政策](https://www.tomys.top/privacy.html)\n[博客](https://blog.tomys.top/)\n[TomyJan API](https://api.tomys.top/)\n',
+  );
   writeFileSync(
     join(archive, 'dist/index.html'),
     `<style></style><link data-font-weight="400"><link data-font-weight="500"><div data-min-duration="1200"></div><video></video><a href="/HomePage/commit/${revision}">version</a>`,

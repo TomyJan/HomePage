@@ -8,7 +8,7 @@
 
 全站图标统一使用 Font Awesome Free：功能使用 Classic Solid 实心款，GitHub、Telegram、QQ 使用官方 Brands。保持既有尺寸、布局、颜色、投影与切换动画。博客入口用钢笔尖，文章导航用文章图标；MoeAI 用机器人，TomyJan API 用代码，MoeCDN 用全球网络，镜像站用下载，云盘用云。导航、媒体控制、关闭与展开箭头也来自同一图标家族。保留每个图标原始 viewBox 和路径，以 currentColor 填充，不额外描边；图标按需内联 SVG，不加载图标字体或浏览器图标库。
 
-正式网页标题为“荼蘼 TomyJan - 个人主页与官方网站”，描述为“TomyJan 的个人主页与官方网站，提供博客文章、服务导航及联系信息。”。元信息集中在 `src/data/site.ts#siteMetadata`，Open Graph 使用同一标题和描述；canonical 与 Open Graph URL 指向 Astro 配置中的正式主域。冻结原型保留历史元信息，不作为 SEO 文案基准。
+正式网页标题为“荼蘼 TomyJan - 个人主页与官方网站”，描述为“TomyJan 的个人主页与官方网站，提供博客文章、服务导航及联系信息。”。主站与隐私页的元信息集中在 `src/data/site.ts`，Open Graph 使用对应页面标题和描述；canonical 指向 Astro 配置中的正式主域。主页附带与可见名称、描述及 GitHub 链接一致的 WebSite/Person JSON-LD。冻结原型保留历史元信息，不作为 SEO 文案基准。
 
 左上为旧头像与“荼蘼 TomyJan”。favicon、加载壳、左上角及提示页直接使用同一张 CDN 图片，圆角由源图片提供，前端不再裁切或转换。正式站直接引用旧版 `https://public-cdn.tomys.top/head.png`，地址集中于 `resources.avatar`，不托管本地头像副本、不要求跨域图片像素访问许可，也不等待图片载入才显示页面。冻结原型中的本地图片仅供历史设计对照，不随此改动更新。
 
@@ -117,7 +117,7 @@ MiSans 仅加载实际使用的 400、500 字重，地址集中于 `src/data/sit
 
 Umami 在 UI 入场后异步加载 `https://umami.amoe.cc/script.js`，ID `456b5804-762e-4747-a9b1-c6b82061a177`。本地及自动化验证禁用统计。用户确认暂不迁移 GA4、动态一言和 Mastodon 验证。
 
-保留 `/pay.php*` 到 `/pay.html?from=old_paycode`、`/feed*` 到 `https://donate.tomys.top/?from=old_feed` 的 301，保留 pay.html 的旧付款地址跳转到 `https://web-static.tomys.top/paycode/`、独立 404、ads.txt 和 sitemap.txt。旧服务不在此次重写范围，不删改站点地图列出的外站。
+保留 `/pay.php*` 到 `/pay.html?from=old_paycode`、`/feed*` 到 `https://donate.tomys.top/?from=old_feed` 的 301，保留 pay.html 的旧付款地址跳转到 `https://web-static.tomys.top/paycode/`、独立 404、ads.txt 和 sitemap.txt。Astro 构建静态生成 `robots.txt`、`sitemap.xml` 和 `llms.txt`；XML sitemap 仅列首页及隐私页，不含 noindex 页面，旧 sitemap.txt 保持原样但不作为本项目的 crawler sitemap。旧服务不在此次重写范围，不删改旧文件列出的外站。
 
 EdgeOne Makers 用根目录配置声明安装、构建、输出和 Node 版本。CI 覆盖格式、类型、单元、构建、浏览器功能/视觉与静态产物检查。使用锁文件和最小权限；不提交秘密，也不凭空创建部署凭据。
 

@@ -8,8 +8,12 @@ import Loader from '../components/Loader.astro';
 import Favicon from '../components/Favicon.astro';
 import Privacy from '../components/Privacy.astro';
 import { resources, siteMetadata } from '../data/site';
+import { createWebsiteSchema } from '../lib/discovery';
 import '../styles/home.css';
 import '../styles/privacy.css';
+const websiteSchema = JSON.stringify(
+  createWebsiteSchema(Astro.site!),
+).replaceAll('<', '\\u003c');
 ---
 
 <!doctype html>
@@ -27,6 +31,7 @@ import '../styles/privacy.css';
       <link rel="preload" as="style" href={href} data-font-weight={weight} />
     ))}
     <meta name="description" content={siteMetadata.description} />
+    <script type="application/ld+json" set:html={websiteSchema}></script>
     <link rel="canonical" href={Astro.site} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={siteMetadata.title} />

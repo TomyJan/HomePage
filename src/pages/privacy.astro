@@ -1,7 +1,7 @@
 ---
 import Favicon from '../components/Favicon.astro';
 import PrivacyContent from '../components/PrivacyContent.astro';
-import { privacyPolicy, resources } from '../data/site';
+import { privacyMetadata, privacyPolicy, resources } from '../data/site';
 import '../styles/privacy.css';
 ---
 
@@ -14,18 +14,15 @@ import '../styles/privacy.css';
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="theme-color" content="#101519" />
-    <meta
-      name="description"
-      content="TomyJan 个人主页隐私政策，说明网站访问、隐私提示及相关信息的使用与保护方式。"
-    />
-    <link rel="canonical" href={new URL('/privacy.html', Astro.site)} />
+    <meta name="description" content={privacyMetadata.description} />
+    <link rel="canonical" href={new URL(privacyMetadata.path, Astro.site)} />
     <link rel="preconnect" href="https://cdn.amoe.cc" />
     <link rel="preconnect" href="https://cdn-file.hyperos.mi.com" crossorigin />
     {resources.fonts.map(({ href }) => (
       <link rel="stylesheet" href={href} />
     ))}
     <Favicon />
-    <title>隐私政策 · 荼蘼 TomyJan</title>
+    <title>{privacyMetadata.title}</title>
   </head>
   <body class="privacy-page">
     <main
