@@ -1,0 +1,3 @@
+# Astro's language server allows 0.1.x; use the release that pins matching emnapi core/runtime.
+overrides:
+  '@astrojs/language-server>@astrojs/astro2tsx': 0.1.5
