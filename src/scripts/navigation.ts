@@ -1,6 +1,7 @@
 import { $, reduced } from './dom';
 export function initNavigation(maybeLoadPosts: () => void) {
   const host = $('#content-host');
+  const stage = $('#stage');
   const panels = Array.from(
     document.querySelectorAll<HTMLElement>('[data-panel]'),
   );
@@ -62,6 +63,7 @@ export function initNavigation(maybeLoadPosts: () => void) {
     }
   }
   function sizeHost() {
+    if (stage.getAttribute('aria-busy') === 'true') return;
     host.style.height =
       panelHeight(panels.find((panel) => panel.dataset.panel === currentPage)) +
       'px';

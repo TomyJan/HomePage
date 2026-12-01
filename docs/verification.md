@@ -23,7 +23,7 @@ corepack pnpm test:e2e
 | 范围                                                          | 主要测试                            |
 | ------------------------------------------------------------- | ----------------------------------- |
 | 域名、版本、无 Git 产物校验、页脚收纳、运行时长、文章数据校验 | `tests/unit/`                       |
-| 无脚本降级、加载壳、导航、博客分页、隐藏 UI                   | `tests/e2e/homepage.spec.ts`        |
+| 无脚本降级、加载壳、首屏延后布局测量、导航、博客分页、隐藏 UI | `tests/e2e/homepage.spec.ts`        |
 | 桌面与窄屏的冻结原型对照                                      | `tests/e2e/design.spec.ts`          |
 | 服务与联系的奇偶卡片排布、首行右侧留空及窄屏单列              | `tests/e2e/tiles-layout.spec.ts`    |
 | 卡片阴影轻量一致、外缘渐隐及导航按钮投影更浅                  | `tests/e2e/shadows.spec.ts`         |

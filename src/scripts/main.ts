@@ -13,10 +13,9 @@ const footer = initFooter(),
   origin = initOrigin(),
   media = initMedia(footer, origin);
 const privacy = initPrivacy();
-navigation.sizeHost();
 boot(
   () => {
-    navigation.sizeHost();
+    navigation.scheduleLayout();
     footer.scheduleFooterLayout();
   },
   () => {

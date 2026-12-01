@@ -11,6 +11,39 @@ import {
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
+test('boot defers panel geometry reads until the loading shell is released', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const state = window as unknown as Window & {
+      panelReadsDuringBoot: number;
+    };
+    state.panelReadsDuringBoot = 0;
+    const measure = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = function () {
+      if (
+        this.matches('[data-panel]') &&
+        document.querySelector('#stage')?.getAttribute('aria-busy') === 'true'
+      ) {
+        state.panelReadsDuringBoot++;
+      }
+      return measure.call(this);
+    };
+  });
+  await resources(page);
+  await ready(page);
+  await expect(page.locator('#stage')).toHaveClass(/is-ready/);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as unknown as Window & { panelReadsDuringBoot: number })
+            .panelReadsDuringBoot,
+      ),
+    )
+    .toBe(0);
+});
+
 test('without JavaScript the introduction and static links stay visible and usable', async ({
   browser,
 }) => {

@@ -189,9 +189,8 @@ export function initFooter() {
     measurer.append(separator);
     document.body.append(measurer);
     const gap =
-      parseFloat(
-        getComputedStyle(footerLinks).getPropertyValue('--footer-gap'),
-      ) || 0;
+      parseFloat(getComputedStyle(measurer).getPropertyValue('--footer-gap')) ||
+      0;
     const result = {
       widths: clones.map((clone) =>
         Math.ceil(clone.getBoundingClientRect().width),
@@ -200,6 +199,7 @@ export function initFooter() {
       moreWidth: Math.ceil(more.getBoundingClientRect().width),
       separatorWidth: separator.getBoundingClientRect().width + 2 * gap,
       separatorGlyphWidth: separator.getBoundingClientRect().width,
+      defaultGap: gap,
     };
     measurer.remove();
     return result;
@@ -211,8 +211,6 @@ export function initFooter() {
       24,
       Math.floor(controls.getBoundingClientRect().left - edge - 12),
     );
-    footer.style.width = available + 'px';
-    footerLinks.style.removeProperty('--footer-gap');
     const eligible = footerItems.filter((item) => !item.hidden),
       measure = measureFooter(eligible);
     const count = footerFoldCount(
@@ -223,6 +221,9 @@ export function initFooter() {
       measure.separatorWidth,
       hasFilingContent,
     );
+    // Complete layout reads before changing live styles or footer children.
+    footer.style.width = available + 'px';
+    footerLinks.style.removeProperty('--footer-gap');
     const folded = eligible.slice(1, 1 + count),
       signature =
         String(hasFilingContent) +
@@ -257,9 +258,7 @@ export function initFooter() {
       const gap = Math.max(
         0,
         Math.min(
-          parseFloat(
-            getComputedStyle(footerLinks).getPropertyValue('--footer-gap'),
-          ) || 0,
+          measure.defaultGap,
           (available -
             2 -
             measure.widths[0] -
