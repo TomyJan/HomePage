@@ -21,10 +21,13 @@
 | `/feed*`                   | 301 到 `https://donate.tomys.top/?from=old_feed`                             |
 | `/pay.html`                | 5 秒后到旧收款码新地址 `https://web-static.tomys.top/paycode/`，提供直接链接 |
 | 不存在的路径               | 独立 `404.html`，返回首页入口                                                |
-| `/robots.txt`              | 构建生成，允许访问公开页面，并声明本站 XML sitemap                           |
-| `/sitemap.xml`             | 构建生成，只收录首页与可索引的隐私政策页                                     |
-| `/llms.txt`                | 构建生成，按站点数据提供首页、博客、服务与联系入口                           |
+| `/robots.txt`              | 构建生成，允许访问公开页面，并声明本站 sitemap 与博客主索引                  |
+| `/sitemap.xml`             | 构建生成的 sitemap index，包含本站页面表和 MoeCDN 有效子 sitemap             |
+| `/sitemap-pages.xml`       | 仅含本站首页与可索引的隐私政策页                                             |
+| `/llms.txt`                | 构建生成，按站点数据提供首页、博客、服务、联系与站点地图入口                 |
 | `/ads.txt`、`/sitemap.txt` | 保留旧内容；sitemap.txt 是旧版跨站点链接清单，不在 robots.txt 中声明         |
+
+`/sitemap.xml` 的直接跨站引用目前只适用于已在同一 Google Search Console 账号中验证的网域资源；在 Search Console 提交该 index。博客自己的主索引通过本站 `robots.txt` 单独声明，避免把 sitemap index 嵌套进本站 index；新增服务站点前先确认其 sitemap 返回真实 XML。
 
 `/_astro/*` 为构建指纹资源，缓存一年并标记 immutable。其他资源沿用平台策略。响应带 `nosniff` 和 `strict-origin-when-cross-origin`。不禁止 iframe，因为原域名判断明确支持嵌入情形。
 

@@ -14,28 +14,44 @@ for (const file of [
   'sitemap.txt',
   'robots.txt',
   'sitemap.xml',
+  'sitemap-pages.xml',
   'llms.txt',
 ])
   assert((await stat(`dist/${file}`)).isFile(), `Missing ${file}`);
 const robots = await readFile('dist/robots.txt', 'utf8');
 assert(robots.includes('Sitemap: https://www.tomys.top/sitemap.xml'));
+assert(robots.includes('Sitemap: https://blog.tomys.top/sitemap_index.xml'));
+assert.equal((robots.match(/^Sitemap:/gm) || []).length, 2);
 assert(!robots.includes('Sitemap: https://www.tomys.top/sitemap.txt'));
-const sitemap = await readFile('dist/sitemap.xml', 'utf8');
-assert(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
-const sitemapUrls = Array.from(
-  sitemap.matchAll(/<loc>(.*?)<\/loc>/g),
+const sitemapIndex = await readFile('dist/sitemap.xml', 'utf8');
+assert(sitemapIndex.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
+assert(sitemapIndex.includes('<sitemapindex '));
+const sitemapLocations = Array.from(
+  sitemapIndex.matchAll(/<loc>(.*?)<\/loc>/g),
   (match) => match[1],
 );
-assert.deepEqual(sitemapUrls, [
-  'https://www.tomys.top/',
-  'https://www.tomys.top/privacy.html',
+assert.deepEqual(sitemapLocations, [
+  'https://www.tomys.top/sitemap-pages.xml',
+  'https://cdn.amoe.cc/sitemap.xml',
 ]);
-assert(!sitemap.includes('<lastmod>'));
+assert(!sitemapIndex.includes('<lastmod>'));
+const sitemapPages = await readFile('dist/sitemap-pages.xml', 'utf8');
+assert(sitemapPages.includes('<urlset '));
+assert.deepEqual(
+  Array.from(sitemapPages.matchAll(/<loc>(.*?)<\/loc>/g), (match) => match[1]),
+  ['https://www.tomys.top/', 'https://www.tomys.top/privacy.html'],
+);
+assert(!sitemapPages.includes('<lastmod>'));
 const llms = await readFile('dist/llms.txt', 'utf8');
 assert(llms.startsWith('# 荼蘼 TomyJan\n'));
 assert(llms.includes('[隐私政策](https://www.tomys.top/privacy.html)'));
 assert(llms.includes('[博客](https://blog.tomys.top/)'));
+assert(llms.includes('[服务状态](https://status.tomys.top/)'));
 assert(llms.includes('[TomyJan API](https://api.tomys.top/)'));
+assert(
+  llms.includes('[博客站点地图](https://blog.tomys.top/sitemap_index.xml)'),
+);
+assert(llms.includes('[MoeCDN 站点地图](https://cdn.amoe.cc/sitemap.xml)'));
 const frozen = JSON.parse(
   await readFile('docs/design/frozen-sha256.json', 'utf8'),
 );

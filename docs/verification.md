@@ -16,7 +16,7 @@ corepack pnpm test:e2e
 - `verify` 执行格式、Astro/TypeScript、单元测试、静态构建和产物校验。任何一步失败都应修复后重新验证。
 - 产物检查涵盖四个静态页面、`robots.txt`、`sitemap.xml`、`llms.txt`、完整提交版本、单视频元素、旧入口重定向、冻结设计摘要与全部客户端 JavaScript 的 gzip 总量（小于 25,000 字节）。
 - 浏览器用例重新构建 `dist/`，通过测试静态服务运行 Chromium。外部资源使用受控夹具，真实统计不发送；这不等同于外网或实体设备验收。
-- Discovery 回归通过普通 HTTP 与 Chromium 检查三份根路径资源的状态码、MIME、UTF-8 文本与 XML 可解析性；检查 sitemap 清单、canonical/noindex 边界、llms 链接和结构化数据。测试里设置官方爬虫 User-Agent 只验证静态服务器响应，不代表真实爬虫已访问。`sitemap.txt` 保留作旧版跨域链接清单，不出现在 `robots.txt` 的 sitemap 声明中。
+- Discovery 回归通过普通 HTTP 与 Chromium 检查根路径 robots、sitemap index、本站页面 sitemap 与 llms 文件的状态码、MIME、UTF-8 文本及 XML 可解析性；检查本站索引中的直接子表、robots 中单独声明的博客主索引、canonical/noindex 边界、逐站 llms 文案/链接和结构化数据。测试里设置官方爬虫 User-Agent 只验证静态服务器响应，不代表真实爬虫已访问。外站 sitemap 目标须来自官方 robots 声明或实测有效的 XML，不嵌套 sitemap index；跨站提交状态需由维护者在 Search Console 确认。旧 `sitemap.txt` 原样保留，不作为 `robots.txt` 声明的 Sitemap。
 - CI 另执行生产依赖高危审计，并保存构建产物与浏览器报告。配置以 `.github/workflows/code-check.yml` 为准，产物和报告不提交到仓库。
 
 ## 回归范围

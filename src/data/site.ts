@@ -20,6 +20,65 @@ export const privacyMetadata = {
     'TomyJan 个人主页隐私政策，说明网站访问、隐私提示及相关信息的使用与保护方式。',
 };
 
+// Cross-site sitemap submission requires verified ownership of each listed host.
+// Keep direct sitemap files separate from a site's own sitemap index: sitemap
+// indexes cannot contain another sitemap index.
+export const crossSiteSitemaps = [
+  {
+    site: 'MoeCDN',
+    sitemaps: ['https://cdn.amoe.cc/sitemap.xml'],
+  },
+] as const;
+
+// robots.txt may point to a verified site's own sitemap index. This keeps the
+// blog's complete, maintained list discoverable without nesting it in ours.
+export const crossSiteSitemapIndexes = [
+  {
+    site: '博客',
+    sitemap: 'https://blog.tomys.top/sitemap_index.xml',
+  },
+] as const;
+
+export const crossSiteSitemapSubmission = {
+  enabled: true,
+};
+
+export const llmsMetadata = {
+  overview:
+    '这里是 TomyJan 的个人主页，集中展示个人简介、正在维护的在线服务、博客入口和联系渠道。主页提供首页介绍、服务导航、文章列表与媒体背景控制；服务的实时状态、可用功能及使用条件以各服务页面为准。',
+  blogDescription:
+    'TomyJan 的个人博客，主要记录实用软件、插件、操作系统、机器人和网站运维，也收录项目折腾与日常随笔。首页写着“114514年没更新”是故意保留的玩梗式自嘲；文章按分类、标签和时间轴整理，详情与更新情况以博客为准。',
+  services: {
+    MoeAuth:
+      '统一身份认证与单点登录服务，基于 Casdoor，为接入的 TomyJan 关联站点提供集中身份管理与登录入口。',
+    镜像站:
+      'TomyJan 软件镜像站，整理软件、操作系统和项目相关文件的下载入口；当前可用分流、目录说明和文件范围以站内通知为准。',
+    荼蘼云盘:
+      '永久免费、不限速的直链云盘，提供文件分享与下载入口，适合通过链接分发文件；具体文件和访问权限以云盘页面为准。',
+    MoeCDN:
+      '公共库与静态资源 CDN 加速服务，支持目录浏览、资源搜索、在线预览和直链访问，方便网站引用公开静态文件。',
+    MoeAI:
+      '面向开发者的大模型 API 聚合与管理平台，提供统一的 AI API 接入入口；可用模型、渠道和账号能力以服务页面为准。',
+    'Moe 图床':
+      '图片托管与外链服务，为文章和网站提供可直接引用的图片地址，并通过 CDN 加速图片分发。',
+    Zi5短链:
+      '用于缩短并跳转长网址的短链接工具。站点目前提示暂停游客生成短链，新版仍在监修中。',
+    'TomyJan API':
+      '免费公共 API 接口集合，提供一言、随机图片与壁纸、二维码、备案查询等数据或工具接口，供网站和小工具调用；完整接口清单及调用方式以 API 页面为准。',
+  } as Record<string, string>,
+  contacts: {
+    GitHub: 'TomyJan 的代码主页，用于查看开源项目、源代码及相关开发记录。',
+    支持小站:
+      '捐赠入口，用于支持 TomyJan 及其个人项目、博客和在线服务的持续维护。',
+    Telegram: 'TomyJan 的 Telegram 联系入口，可用于关注动态和交流。',
+    'QQ 群': 'TomyJan 的 QQ 社群入口，供用户交流服务使用、项目建议与日常话题。',
+  } as Record<string, string>,
+  relatedSites: {
+    服务状态:
+      'TomyJan 在线服务的运行状态页面，用于查看已接入服务的可用性和运行事件。',
+  } as Record<string, string>,
+};
+
 export const videoSources = [
   'https://1253934854.vod2.myqcloud.com/a89107cevodcq1253934854/e208855e3270835015471114876/iAbeVyX87O8A.mp4?bili-avid=95473051',
   'https://1253934854.vod2.myqcloud.com/a89107cevodcq1253934854/9e4c871a3270835015446138405/A2whnUfubTgA.mp4?bili-avid=802039278',

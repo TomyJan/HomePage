@@ -1,5 +1,9 @@
 import {
   contact,
+  crossSiteSitemaps,
+  crossSiteSitemapIndexes,
+  crossSiteSitemapSubmission,
+  llmsMetadata,
   privacyMetadata,
   services,
   siteMetadata,
@@ -40,7 +44,7 @@ export function requireSite(site: URL | undefined): URL {
   return site;
 }
 
-export function createSitemap(site: URL) {
+export function createSitemapPages(site: URL) {
   const entries = indexablePages
     .map(
       ({ path }) =>
@@ -48,6 +52,22 @@ export function createSitemap(site: URL) {
     )
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+}
+
+export function createSitemapIndex(site: URL) {
+  const locations = [
+    absoluteUrl(site, '/sitemap-pages.xml'),
+    ...(crossSiteSitemapSubmission.enabled
+      ? crossSiteSitemaps.flatMap(({ sitemaps }) => sitemaps)
+      : []),
+  ];
+  const entries = locations
+    .map(
+      (location) =>
+        `  <sitemap>\n    <loc>${escapeXml(location)}</loc>\n  </sitemap>`,
+    )
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>\n`;
 }
 
 export function createRobotsTxt(site: URL) {
@@ -79,12 +99,26 @@ export function createRobotsTxt(site: URL) {
     'Allow: /',
     '',
     `Sitemap: ${absoluteUrl(site, '/sitemap.xml')}`,
+    ...(crossSiteSitemapSubmission.enabled
+      ? crossSiteSitemapIndexes.map(({ sitemap }) => `Sitemap: ${sitemap}`)
+      : []),
     '',
   ].join('\n');
 }
 
 function linkLine(title: string, href: string, description: string) {
   return `- [${title}](${href}): ${description}`;
+}
+
+function requiredDescription(
+  kind: 'service' | 'contact',
+  title: string,
+  descriptions: Record<string, string>,
+) {
+  const description = descriptions[title]?.trim();
+  if (!description)
+    throw new Error(`Missing detailed LLM ${kind} description for ${title}.`);
+  return description;
 }
 
 export function createLlmsTxt(site: URL) {
@@ -98,9 +132,31 @@ export function createLlmsTxt(site: URL) {
   );
   const serviceLinks = services
     .filter(({ title }) => title !== '博客')
-    .map(({ title, description, href }) => linkLine(title, href, description));
-  const contactLinks = contact.map(({ title, description, href }) =>
-    linkLine(title, href, description),
+    .map(({ title, href }) =>
+      linkLine(
+        title,
+        href,
+        requiredDescription('service', title, llmsMetadata.services),
+      ),
+    );
+  const contactLinks = contact.map(({ title, href }) =>
+    linkLine(
+      title,
+      href,
+      requiredDescription('contact', title, llmsMetadata.contacts),
+    ),
+  );
+  const relatedSiteLinks = [
+    {
+      title: '服务状态',
+      href: 'https://status.tomys.top/',
+    },
+  ].map(({ title, href }) =>
+    linkLine(
+      title,
+      href,
+      requiredDescription('service', title, llmsMetadata.relatedSites),
+    ),
   );
 
   return [
@@ -108,25 +164,41 @@ export function createLlmsTxt(site: URL) {
     '',
     `> ${siteMetadata.description}`,
     '',
-    '主页以静态 HTML 提供个人介绍、服务导航和联系入口。博客文章正文由独立博客发布；引用文章时请使用对应的文章页面。',
+    llmsMetadata.overview,
+    '博客正文由独立博客发布；介绍与服务摘要用于快速定位，具体内容、实时状态和使用条件以各服务页面为准。',
     `第三方视频、头像和字体由外部服务提供，相关权利与使用条件以各自提供方说明为准。`,
     '',
     '## 本站页面',
     ...pages,
     '',
     '## 博客',
-    linkLine(blog.title, blog.href, blog.description),
-    linkLine(
-      '博客站点地图',
-      'https://blog.tomys.top/sitemap_index.xml',
-      '由独立博客维护的文章与页面索引。',
-    ),
+    linkLine(blog.title, blog.href, llmsMetadata.blogDescription),
     '',
     '## 服务导航',
     ...serviceLinks,
     '',
     '## 联系方式',
     ...contactLinks,
+    '',
+    '## 其他站点',
+    ...relatedSiteLinks,
+    '',
+    '## 站点地图',
+    linkLine(
+      '主站站点地图',
+      absoluteUrl(site, '/sitemap.xml'),
+      '包含主站可索引页面，以及已验证加入的直接子站地图。',
+    ),
+    linkLine(
+      '博客站点地图',
+      'https://blog.tomys.top/sitemap_index.xml',
+      '博客维护的主索引，汇总文章、页面、说说、分类、标签和作者等叶子 sitemap。',
+    ),
+    linkLine(
+      'MoeCDN 站点地图',
+      'https://cdn.amoe.cc/sitemap.xml',
+      'MoeCDN 公共静态资源目录的站点地图。',
+    ),
     '',
   ].join('\n');
 }
