@@ -3,18 +3,33 @@ import { resources, videoSources } from '../data/site';
 import { getFilingState } from '../lib/domains';
 
 function loadMiSans() {
-  const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = resources.font;
-  stylesheet.dataset.resource = 'misans';
-  const loaded = new Promise((resolve) => {
-    stylesheet.onload = () =>
-      document.fonts
-        .load('400 13px MiSans', '荼蘼 TomyJan 我是一只菜狗')
-        .then(resolve, resolve);
-    stylesheet.onerror = resolve;
-  });
-  document.head.append(stylesheet);
+  const stylesheets = resources.fonts.map(
+    ({ href, weight }) =>
+      new Promise<void>((resolve) => {
+        const stylesheet = document.createElement('link');
+        stylesheet.rel = 'stylesheet';
+        stylesheet.href = href;
+        stylesheet.dataset.resource = 'misans';
+        stylesheet.dataset.fontWeight = weight;
+        stylesheet.onload = () => resolve();
+        stylesheet.onerror = () => resolve();
+        document.head.append(stylesheet);
+      }),
+  );
+  const loaded = Promise.all(stylesheets)
+    .then(() =>
+      Promise.all(
+        resources.fonts.map(({ weight }) =>
+          document.fonts.load(
+            weight + ' 13px MiSans',
+            '荼蘼 TomyJan 我是一只菜狗',
+          ),
+        ),
+      ),
+    )
+    .catch(() => {
+      // A missing font must never keep the loading shell on screen.
+    });
   return Promise.race([loaded, delay(1800)]);
 }
 function loadAnalytics() {

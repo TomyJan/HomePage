@@ -32,6 +32,19 @@ const sha = resolveRevision(process.env, () =>
   execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }),
 );
 const html = await readFile('dist/index.html', 'utf8');
+const fontPreloads = Array.from(
+  html.matchAll(/<link\b[^>]*data-font-weight="(400|500)"[^>]*>/g),
+  (match) => match[1],
+);
+assert.deepEqual(
+  fontPreloads,
+  ['400', '500'],
+  'Only used MiSans weights should be preloaded',
+);
+assert(
+  !html.includes('/misans.css'),
+  'Do not import the all-weights MiSans stylesheet',
+);
 assert(
   html.includes(`/HomePage/commit/${sha}`),
   'Build must embed checkout SHA',

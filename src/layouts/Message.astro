@@ -17,10 +17,11 @@ const { title } = Astro.props;
     <meta name="robots" content="noindex" />
     <title>{title} · 荼蘼 TomyJan</title>
     <Favicon />
-    <link
-      rel="stylesheet"
-      href="https://cdn.amoe.cc/web-static/public/font/misans/misans.css"
-    />
+    <link rel="preconnect" href="https://cdn.amoe.cc" />
+    <link rel="preconnect" href="https://cdn-file.hyperos.mi.com" crossorigin />
+    {resources.fonts.map(({ href }) => (
+      <link rel="stylesheet" href={href} />
+    ))}
     <slot name="head" />
     <style>
       :root {

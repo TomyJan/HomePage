@@ -19,7 +19,11 @@ import '../styles/privacy.css';
       content="TomyJan 个人主页隐私政策，说明网站访问、隐私提示及相关信息的使用与保护方式。"
     />
     <link rel="canonical" href={new URL('/privacy.html', Astro.site)} />
-    <link rel="stylesheet" href={resources.font} />
+    <link rel="preconnect" href="https://cdn.amoe.cc" />
+    <link rel="preconnect" href="https://cdn-file.hyperos.mi.com" crossorigin />
+    {resources.fonts.map(({ href }) => (
+      <link rel="stylesheet" href={href} />
+    ))}
     <Favicon />
     <title>隐私政策 · 荼蘼 TomyJan</title>
   </head>

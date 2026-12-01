@@ -102,7 +102,16 @@ export const contact = [
 ] satisfies SiteLink[];
 export const resources = {
   avatar: 'https://public-cdn.tomys.top/head.png',
-  font: 'https://cdn.amoe.cc/web-static/public/font/misans/misans.css',
+  fonts: [
+    {
+      weight: '400',
+      href: 'https://cdn.amoe.cc/web-static/public/font/misans/misans/400.css',
+    },
+    {
+      weight: '500',
+      href: 'https://cdn.amoe.cc/web-static/public/font/misans/misans/500.css',
+    },
+  ],
   fallback: 'https://api.tomys.top/api/acgimg',
   posts: 'https://blog.tomys.top/wp-json/wp/v2/posts',
   analytics: 'https://umami.amoe.cc/script.js',

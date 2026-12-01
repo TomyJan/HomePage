@@ -37,7 +37,7 @@ beforeEach(() => {
     writeFileSync(join(archive, 'dist', name), 'fixture');
   writeFileSync(
     join(archive, 'dist/index.html'),
-    `<style></style><div data-min-duration="1200"></div><video></video><a href="/HomePage/commit/${revision}">version</a>`,
+    `<style></style><link data-font-weight="400"><link data-font-weight="500"><div data-min-duration="1200"></div><video></video><a href="/HomePage/commit/${revision}">version</a>`,
   );
 });
 

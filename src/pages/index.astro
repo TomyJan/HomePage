@@ -21,6 +21,11 @@ import '../styles/privacy.css';
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="theme-color" content="#101519" />
+    <link rel="preconnect" href="https://cdn.amoe.cc" />
+    <link rel="preconnect" href="https://cdn-file.hyperos.mi.com" crossorigin />
+    {resources.fonts.map(({ href, weight }) => (
+      <link rel="preload" as="style" href={href} data-font-weight={weight} />
+    ))}
     <meta name="description" content={siteMetadata.description} />
     <link rel="canonical" href={Astro.site} />
     <meta property="og:type" content="website" />

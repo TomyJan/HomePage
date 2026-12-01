@@ -8,7 +8,7 @@
 
 ## 工具链
 
-使用 `.nvmrc` 指定的 Node.js 和 `package.json#packageManager` 指定的 pnpm，提交 `pnpm-lock.yaml`，不混用 npm/yarn 锁文件。依赖与兼容范围以 `package.json`、锁文件为准，命令中不重复指定版本。升级需核对 Astro 检查工具与 EdgeOne 运行时兼容性；TypeScript 与 Node 类型定义的限制见 `.github/dependabot.yml`。
+使用 `.nvmrc` 指定的 Node.js 和 `package.json#packageManager` 指定的 pnpm，提交 `pnpm-lock.yaml`，不混用 npm/yarn 锁文件。依赖与兼容范围以 `package.json`、锁文件为准，命令中不重复指定版本。升级需核对 Astro 检查工具与 EdgeOne 运行时兼容性；TypeScript 与 Node 类型定义的限制见 `.github/dependabot.yml`。`pnpm-workspace.yaml` 将 Astro 语言服务的 `@astrojs/astro2tsx` 定向到 0.1.5，避免 0.1.3 与较新的 emnapi 2 beta peer 混配；升级该工具链时确认上游兼容修复后再移除覆盖。
 
 ```sh
 corepack pnpm install --frozen-lockfile
@@ -16,6 +16,8 @@ corepack pnpm dev
 ```
 
 本项目的部署环境通过 Corepack 读取 `packageManager`。本地也可使用已配置的同版本 pnpm；不要为了本项目修改其他项目的工具链。
+
+MiSans 仅加载主页实际使用的 400、500 字重；主页在 HTML 中预加载两份样式表，并预连接字体 CDN，启动逻辑再等待这两个字重或既有 1.8 秒上限。新增字体字重时，同步更新 resources.fonts、主页预加载和独立信息页样式，避免重新引入包含全部字重的 misans.css。
 
 ## 代码地图
 
@@ -79,7 +81,7 @@ corepack pnpm test:e2e
 
 Dependabot 的 npm 生态（包括 pnpm）每日检查，Actions 每周检查；Astro/TypeScript、测试、格式工具分别分组。安全更新和普通更新都必须经过 CI，本仓库未配置自动合并流程。锁文件变化后运行冻结安装和完整门禁。
 
-`pnpm-lock.yaml` 是包管理器生成文件，pnpm 和 Dependabot 的 YAML 排版不必与 Prettier 一致，因此从格式检查中排除；冻结安装继续检查清单与锁文件的一致性，不通过手工重排或关闭冻结检查绕过失败。TypeScript 7 当前会被 `astro check` 明确拒绝，Dependabot 暂时忽略 7 及以上版本；`@types/node` 限于部署的 Node 24 主版本，忽略 25 及以上版本。升级 Astro 类型检查工具或 EdgeOne 运行时后，先验证兼容性，再同步调整这些规则。
+当前 `pnpm-workspace.yaml` 对 `@astrojs/language-server` 的 `@astrojs/astro2tsx` 使用 0.1.5；该版本将 `@emnapi/core` 与 `@emnapi/runtime` 固定在兼容的 1.11.3，避免与 2.0.0-beta.2 peer 混配。移除覆盖前先确认 Astro 检查链的上游依赖已修正。`pnpm-lock.yaml` 是包管理器生成文件，pnpm 和 Dependabot 的 YAML 排版不必与 Prettier 一致，因此从格式检查中排除；冻结安装继续检查清单与锁文件的一致性，不通过手工重排或关闭冻结检查绕过失败。TypeScript 7 当前会被 `astro check` 明确拒绝，Dependabot 暂时忽略 7 及以上版本；`@types/node` 限于部署的 Node 24 主版本，忽略 25 及以上版本。升级 Astro 类型检查工具或 EdgeOne 运行时后，先验证兼容性，再同步调整这些规则。
 
 改 UI 先对照最终规格，改规则先添加能捕获真实破坏的测试。冻结原型不能随实现一并改动，否则视觉对照失去意义。新增设计须得到用户明确要求并保存新版本。
 

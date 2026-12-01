@@ -113,7 +113,7 @@ HostLoc 仅匹配 hostloc.com 或其真实子域来源；原声明文案保留�
 
 正式框架 Astro + TypeScript，纯静态，无 SSR、后端或前端框架运行时。CSS 与浏览器动画 API 复用定稿。开发服务器启动或生产构建时读取完整 Git SHA，展示前 7 位，提交链接使用全 SHA。可由 CI 提供；浏览器不请求 GitHub。每次构建固定版本，重新构建才变化。
 
-MiSans CSS：`https://cdn.amoe.cc/web-static/public/font/misans/misans.css`。引用配置中的外部样式，不在项目中复制字体文件。
+MiSans 仅加载实际使用的 400、500 字重，地址集中于 `src/data/site.ts#resources.fonts`。主页预加载两份外部样式并预连接字体 CDN，独立信息页复用同一配置；不加载全部字重聚合样式，不在项目中复制字体文件。字体样式或文件失败仍须正常入场，保持既有等待上限。
 
 Umami 在 UI 入场后异步加载 `https://umami.amoe.cc/script.js`，ID `456b5804-762e-4747-a9b1-c6b82061a177`。本地及自动化验证禁用统计。用户确认暂不迁移 GA4、动态一言和 Mastodon 验证。
 
