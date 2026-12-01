@@ -20,20 +20,20 @@ corepack pnpm test:e2e
 
 ## 回归范围
 
-| 范围                                                          | 主要测试                            |
-| ------------------------------------------------------------- | ----------------------------------- |
-| 域名、版本、无 Git 产物校验、页脚收纳、运行时长、文章数据校验 | `tests/unit/`                       |
-| 无脚本降级、加载壳、首屏延后布局测量、导航、博客分页、隐藏 UI | `tests/e2e/homepage.spec.ts`        |
-| 桌面与窄屏的冻结原型对照                                      | `tests/e2e/design.spec.ts`          |
-| 服务与联系的奇偶卡片排布、首行右侧留空及窄屏单列              | `tests/e2e/tiles-layout.spec.ts`    |
-| 卡片阴影轻量一致、外缘渐隐及导航按钮投影更浅                  | `tests/e2e/shadows.spec.ts`         |
-| 正文字形衬底、短句后方透明、动态文字无残留及最大暗化限制      | `tests/e2e/text-shadows.spec.ts`    |
-| 弹窗、页脚弹层、告知与媒体提示的四周渐隐阴影                  | `tests/e2e/overlay-shadows.spec.ts` |
-| 媒体错误恢复、播放位置、暂停意图、原生右键                    | `tests/e2e/media-stability.spec.ts` |
-| 域名弹层、触屏、短屏、异常文章接口                            | `tests/e2e/edge-cases.spec.ts`      |
-| CDN 头像非阻塞显示与直接引用原图的 favicon                    | `tests/e2e/avatar.spec.ts`          |
-| MiSans 只预加载与请求实际使用的 400、500 字重                 | `tests/e2e/font-loading.spec.ts`    |
-| 告知确认、跨标签同步、政策入口与滚动                          | `tests/e2e/privacy.spec.ts`         |
+| 范围                                                             | 主要测试                            |
+| ---------------------------------------------------------------- | ----------------------------------- |
+| 域名、版本、无 Git 产物校验、页脚收纳、运行时长、文章数据校验    | `tests/unit/`                       |
+| 无脚本降级、加载壳、首屏延后布局测量、视频优先兜底图、导航与博客 | `tests/e2e/homepage.spec.ts`        |
+| 桌面与窄屏的冻结原型对照                                         | `tests/e2e/design.spec.ts`          |
+| 服务与联系的奇偶卡片排布、首行右侧留空及窄屏单列                 | `tests/e2e/tiles-layout.spec.ts`    |
+| 卡片阴影轻量一致、外缘渐隐及导航按钮投影更浅                     | `tests/e2e/shadows.spec.ts`         |
+| 正文字形衬底、短句后方透明、动态文字无残留及最大暗化限制         | `tests/e2e/text-shadows.spec.ts`    |
+| 弹窗、页脚弹层、告知与媒体提示的四周渐隐阴影                     | `tests/e2e/overlay-shadows.spec.ts` |
+| 媒体错误恢复、播放位置、暂停意图、原生右键                       | `tests/e2e/media-stability.spec.ts` |
+| 域名弹层、触屏、短屏、异常文章接口                               | `tests/e2e/edge-cases.spec.ts`      |
+| CDN 头像非阻塞显示与直接引用原图的 favicon                       | `tests/e2e/avatar.spec.ts`          |
+| MiSans 只预加载与请求实际使用的 400、500 字重                    | `tests/e2e/font-loading.spec.ts`    |
+| 告知确认、跨标签同步、政策入口与滚动                             | `tests/e2e/privacy.spec.ts`         |
 
 修复行为缺陷时，先让对应回归在旧实现失败，再确认修复通过。检查新增用例是否复现了用户问题，避免仅检查实现细节或为通过测试放宽有效断言。冻结原型、图片与摘要不得随正式代码一并修改。
 

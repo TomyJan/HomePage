@@ -62,8 +62,28 @@ export function boot(
       document.documentElement.dataset.bootPhase = 'minimum';
       const fonts = loadMiSans();
       const image = $<HTMLImageElement>('.fallback-image');
-      image.onload = () => image.classList.add('is-ready');
-      image.src = resources.fallback;
+      let fallbackStarted = false;
+      const loadFallback = () => {
+        if (fallbackStarted) return;
+        fallbackStarted = true;
+        image.onload = () => image.classList.add('is-ready');
+        image.src = resources.fallback;
+      };
+      if (reduced.matches) loadFallback();
+      else {
+        const requestFrame = (video as Partial<HTMLVideoElement>)
+          .requestVideoFrameCallback;
+        if (requestFrame) requestFrame.call(video, loadFallback);
+        else video.addEventListener('playing', loadFallback, { once: true });
+        video.addEventListener('error', loadFallback, { once: true });
+        video.addEventListener(
+          'pause',
+          () => {
+            if (video.readyState < 2) loadFallback();
+          },
+          { once: true },
+        );
+      }
       video.src = source;
       if (reduced.matches) {
         video.autoplay = false;
@@ -72,7 +92,9 @@ export function boot(
         refresh();
       } else {
         video.preload = 'auto';
-        void play();
+        void play().then(() => {
+          if (video.paused) loadFallback();
+        });
       }
       await Promise.all([delay(1200), fonts]);
       document.documentElement.dataset.bootElapsed = String(

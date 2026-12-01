@@ -44,6 +44,82 @@ test('boot defers panel geometry reads until the loading shell is released', asy
     .toBe(0);
 });
 
+test('the fallback image waits for the first video frame before requesting', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const probe = window as unknown as Window & {
+      videoFrameSeen: boolean;
+      fallbackRequestedAfterFrame: boolean[];
+    };
+    probe.videoFrameSeen = false;
+    probe.fallbackRequestedAfterFrame = [];
+    const imageSource = Object.getOwnPropertyDescriptor(
+      HTMLImageElement.prototype,
+      'src',
+    )!;
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      configurable: true,
+      get() {
+        return Reflect.apply(imageSource.get!, this, []);
+      },
+      set(value: string) {
+        if (String(value).includes('/api/acgimg'))
+          probe.fallbackRequestedAfterFrame.push(probe.videoFrameSeen);
+        Reflect.apply(imageSource.set!, this, [value]);
+      },
+    });
+    const requestFrame = HTMLVideoElement.prototype.requestVideoFrameCallback;
+    if (requestFrame)
+      HTMLVideoElement.prototype.requestVideoFrameCallback = function (
+        callback,
+      ) {
+        return requestFrame.call(this, (now, metadata) => {
+          probe.videoFrameSeen = true;
+          callback.call(this, now, metadata);
+        });
+      };
+  });
+  await resources(page);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (
+            window as unknown as Window & {
+              fallbackRequestedAfterFrame: boolean[];
+            }
+          ).fallbackRequestedAfterFrame.length,
+      ),
+    )
+    .toBe(1);
+  expect(
+    await page.evaluate(
+      () =>
+        (
+          window as unknown as Window & {
+            fallbackRequestedAfterFrame: boolean[];
+          }
+        ).fallbackRequestedAfterFrame,
+    ),
+  ).toEqual([true]);
+});
+
+test('a video failure requests the fallback even before any frame is displayed', async ({
+  page,
+}) => {
+  await resources(page);
+  await page.route(/\.mp4/, (route) => route.abort());
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#stage')).toHaveClass(/is-ready/);
+  await expect(page.locator('.fallback-image')).toHaveClass(/is-ready/);
+  await expect(page.locator('.fallback-image')).toHaveAttribute(
+    'src',
+    /api\/acgimg/,
+  );
+});
+
 test('without JavaScript the introduction and static links stay visible and usable', async ({
   browser,
 }) => {
