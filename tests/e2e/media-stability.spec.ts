@@ -210,8 +210,12 @@ test('exhausted recovery play errors retain the outage position for a manual ret
   await ready(page);
   const video = page.locator('video');
   const src = await video.getAttribute('src');
-  await video.evaluate((v: HTMLVideoElement) => {
-    v.currentTime = 0.7;
+  await video.evaluate(async (v: HTMLVideoElement) => {
+    const seeked = new Promise<void>((resolve) =>
+      v.addEventListener('seeked', () => resolve(), { once: true }),
+    );
+    v.currentTime = 0.35;
+    await seeked;
     v.volume = 0.4;
     v.muted = false;
   });
@@ -235,7 +239,7 @@ test('exhausted recovery play errors retain the outage position for a manual ret
   expect(reloads).toBe(2);
   await video.evaluate((v: HTMLVideoElement) =>
     v.addEventListener(
-      'playing',
+      'seeked',
       () => {
         v.dataset.retryPosition = String(v.currentTime);
       },

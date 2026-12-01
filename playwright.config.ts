@@ -14,7 +14,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'pnpm build && node tests/support/serve.mjs',
+    command: 'corepack pnpm build && node tests/support/serve.mjs',
     url: 'http://127.0.0.1:4371',
     reuseExistingServer: false,
     timeout: 30000,

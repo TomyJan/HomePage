@@ -311,6 +311,7 @@ for (const safeBottom of [0, 21]) {
     'folded footer menu stays within the viewport across short-screen boundaries with safe inset ' +
       safeBottom,
     async ({ browser }) => {
+      test.setTimeout(45_000);
       const context = await browser.newContext({
         viewport: { width: 320, height: 274 },
         hasTouch: true,

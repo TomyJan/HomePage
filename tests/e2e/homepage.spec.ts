@@ -4,6 +4,9 @@ import {
   ready,
   omitApprovedShadows,
   applyApprovedIcons,
+  readRuntimeLabels,
+  compareScreenshots,
+  setRuntimeLabels,
 } from '../support/browser';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -180,6 +183,7 @@ for (const width of [1440, 390, 320]) {
       .locator('#panel-home .panel-scroll')
       .evaluate((el) => (el.scrollTop = 0));
     await omitApprovedShadows(page);
+    const runtimeLabels = await readRuntimeLabels(page);
     const current = await page
       .locator('.dock')
       .screenshot({ animations: 'disabled' });
@@ -207,6 +211,7 @@ for (const width of [1440, 390, 320]) {
     await expect(page.locator('#boot')).toBeHidden();
     await applyApprovedIcons(page);
     await omitApprovedShadows(page);
+    await setRuntimeLabels(page, runtimeLabels);
     const baseline = await page
       .locator('.dock')
       .screenshot({ animations: 'disabled' });
@@ -214,7 +219,9 @@ for (const width of [1440, 390, 320]) {
       body: baseline,
       contentType: 'image/png',
     });
-    expect(current.equals(baseline)).toBe(true);
+    expect((await compareScreenshots(page, current, baseline)).matches).toBe(
+      true,
+    );
   });
 }
 

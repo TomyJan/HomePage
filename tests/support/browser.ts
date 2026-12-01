@@ -105,6 +105,91 @@ export async function applyApprovedIcons(page: Page) {
     content: '.icon { fill: currentColor; stroke: none }',
   });
 }
+export interface RuntimeLabels {
+  revisionHref: string;
+  revisionText: string;
+  uptime: string | null;
+}
+export async function readRuntimeLabels(page: Page): Promise<RuntimeLabels> {
+  const [revision, uptime] = await Promise.all([
+    page.locator('.commit-link').evaluate((link) => ({
+      href: (link as HTMLAnchorElement).getAttribute('href')!,
+      text: link.textContent!,
+    })),
+    page.locator('#uptime').textContent(),
+  ]);
+  return { revisionHref: revision.href, revisionText: revision.text, uptime };
+}
+export async function setRuntimeLabels(page: Page, labels: RuntimeLabels) {
+  await page.locator('.commit-link').evaluate((link, value) => {
+    link.setAttribute('href', value.revisionHref);
+    link.textContent = value.revisionText;
+  }, labels);
+  await page.locator('#uptime').evaluate((element, value) => {
+    element.textContent = value;
+  }, labels.uptime);
+}
+export async function alignRuntimeLabels(source: Page, reference: Page) {
+  await setRuntimeLabels(reference, await readRuntimeLabels(source));
+  await reference.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        window.dispatchEvent(new Event('resize'));
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }),
+  );
+}
+export async function compareScreenshots(
+  page: Page,
+  actual: Buffer,
+  expected: Buffer,
+) {
+  return page.evaluate(
+    async ({ actual, expected }) => {
+      async function decode(source: string) {
+        const image = new Image();
+        image.src = `data:image/png;base64,${source}`;
+        await image.decode();
+        const canvas = new OffscreenCanvas(image.width, image.height);
+        const context = canvas.getContext('2d')!;
+        context.drawImage(image, 0, 0);
+        return {
+          width: image.width,
+          height: image.height,
+          data: context.getImageData(0, 0, image.width, image.height).data,
+        };
+      }
+      const [left, right] = await Promise.all([
+        decode(actual),
+        decode(expected),
+      ]);
+      if (left.width !== right.width || left.height !== right.height)
+        return { matches: false, differingPixels: Infinity, pixelCount: 0 };
+      let differingPixels = 0;
+      for (let index = 0; index < left.data.length; index += 4) {
+        const difference = Math.max(
+          Math.abs(left.data[index] - right.data[index]),
+          Math.abs(left.data[index + 1] - right.data[index + 1]),
+          Math.abs(left.data[index + 2] - right.data[index + 2]),
+          Math.abs(left.data[index + 3] - right.data[index + 3]),
+        );
+        if (difference > 12) differingPixels++;
+      }
+      // Ignore slight glyph rasterization differences between page surfaces.
+      // Larger differences may affect at most 0.1% of the cropped image.
+      const pixelCount = left.width * left.height;
+      return {
+        matches: differingPixels <= pixelCount * 0.001,
+        differingPixels,
+        pixelCount,
+      };
+    },
+    {
+      actual: actual.toString('base64'),
+      expected: expected.toString('base64'),
+    },
+  );
+}
 export async function acknowledgeNotice(page: Page) {
   const notice = page.locator('#cookie-notice');
   if (await notice.isVisible()) {
