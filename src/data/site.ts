@@ -28,6 +28,30 @@ export const crossSiteSitemaps = [
     site: 'MoeCDN',
     sitemaps: ['https://cdn.amoe.cc/sitemap.xml'],
   },
+  {
+    site: 'UptimePage',
+    sitemaps: ['https://status.tomys.top/sitemap.xml'],
+  },
+  {
+    site: 'Donate',
+    sitemaps: ['https://donate.tomys.top/sitemap.xml'],
+  },
+  {
+    site: '遇健我',
+    sitemaps: ['https://yujian.me/sitemap.xml'],
+  },
+  {
+    site: 'NaiList',
+    sitemaps: ['https://nai.amoe.cc/sitemap.xml'],
+  },
+  {
+    site: '甘肃奶龙大学',
+    sitemaps: ['https://xn--psszg58cy52cu6lj57b.com/sitemap.xml'],
+  },
+  {
+    site: 'MoeURL',
+    sitemaps: ['https://zi5.cc/sitemap.xml'],
+  },
 ] as const;
 
 // robots.txt may point to a verified site's own sitemap index. This keeps the
@@ -76,6 +100,11 @@ export const llmsMetadata = {
   relatedSites: {
     服务状态:
       'TomyJan 在线服务的运行状态页面，用于查看已接入服务的可用性和运行事件。',
+    Donate: 'TomyJan 的公开捐赠站，展示捐赠记录和捐赠服务说明。',
+    遇健我: '面向音乐人王子健的粉丝站，展示音乐、影像、现场和片段内容。',
+    NaiList: '奶龙群与奶站公开目录，提供搜索、浏览和公开 JSON 数据入口。',
+    甘肃奶龙大学:
+      '一个轻量的趣味导航站，提供学校相关网站、社群入口和少量互动内容。',
   } as Record<string, string>,
 };
 

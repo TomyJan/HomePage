@@ -33,6 +33,12 @@ const sitemapLocations = Array.from(
 assert.deepEqual(sitemapLocations, [
   'https://www.tomys.top/sitemap-pages.xml',
   'https://cdn.amoe.cc/sitemap.xml',
+  'https://status.tomys.top/sitemap.xml',
+  'https://donate.tomys.top/sitemap.xml',
+  'https://yujian.me/sitemap.xml',
+  'https://nai.amoe.cc/sitemap.xml',
+  'https://xn--psszg58cy52cu6lj57b.com/sitemap.xml',
+  'https://zi5.cc/sitemap.xml',
 ]);
 assert(!sitemapIndex.includes('<lastmod>'));
 const sitemapPages = await readFile('dist/sitemap-pages.xml', 'utf8');
@@ -52,6 +58,12 @@ assert(
   llms.includes('[博客站点地图](https://blog.tomys.top/sitemap_index.xml)'),
 );
 assert(llms.includes('[MoeCDN 站点地图](https://cdn.amoe.cc/sitemap.xml)'));
+assert(llms.includes('[服务状态](https://status.tomys.top/)'));
+assert(llms.includes('[Donate](https://donate.tomys.top/)'));
+assert(llms.includes('[遇健我](https://yujian.me/)'));
+assert(llms.includes('[NaiList](https://nai.amoe.cc/)'));
+assert(llms.includes('[甘肃奶龙大学](https://xn--psszg58cy52cu6lj57b.com/)'));
+assert(llms.includes('[MoeURL 站点地图](https://zi5.cc/sitemap.xml)'));
 const frozen = JSON.parse(
   await readFile('docs/design/frozen-sha256.json', 'utf8'),
 );

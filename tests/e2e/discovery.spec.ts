@@ -67,6 +67,12 @@ test('publishes truthful crawler discovery files and site-specific sitemap route
   expect(sitemapData.urls).toEqual([
     'https://www.tomys.top/sitemap-pages.xml',
     'https://cdn.amoe.cc/sitemap.xml',
+    'https://status.tomys.top/sitemap.xml',
+    'https://donate.tomys.top/sitemap.xml',
+    'https://yujian.me/sitemap.xml',
+    'https://nai.amoe.cc/sitemap.xml',
+    'https://xn--psszg58cy52cu6lj57b.com/sitemap.xml',
+    'https://zi5.cc/sitemap.xml',
   ]);
   expect(sitemapText).not.toMatch(/<lastmod>/);
 
@@ -125,11 +131,22 @@ test('publishes truthful crawler discovery files and site-specific sitemap route
     'TomyJan 的 Telegram 联系入口，可用于关注动态和交流。',
     'TomyJan 的 QQ 社群入口，供用户交流服务使用、项目建议与日常话题。',
     'TomyJan 在线服务的运行状态页面，用于查看已接入服务的可用性和运行事件。',
+    'TomyJan 的公开捐赠站，展示捐赠记录和捐赠服务说明。',
+    '面向音乐人王子健的粉丝站，展示音乐、影像、现场和片段内容。',
+    '奶龙群与奶站公开目录，提供搜索、浏览和公开 JSON 数据入口。',
+    '一个轻量的趣味导航站，提供学校相关网站、社群入口和少量互动内容。',
   ])
     expect(llmsText).toContain(description);
   expect(llmsText).toContain('[隐私政策](https://www.tomys.top/privacy.html)');
   expect(llmsText).toContain('[博客](https://blog.tomys.top/)');
   expect(llmsText).toContain('[服务状态](https://status.tomys.top/)');
+  expect(llmsText).toContain('[Donate](https://donate.tomys.top/)');
+  expect(llmsText).toContain('[遇健我](https://yujian.me/)');
+  expect(llmsText).toContain('[NaiList](https://nai.amoe.cc/)');
+  expect(llmsText).toContain(
+    '[甘肃奶龙大学](https://xn--psszg58cy52cu6lj57b.com/)',
+  );
+  expect(llmsText).toContain('[MoeURL 站点地图](https://zi5.cc/sitemap.xml)');
   expect(llmsText).toContain(
     '[博客站点地图](https://blog.tomys.top/sitemap_index.xml)',
   );

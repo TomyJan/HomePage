@@ -117,7 +117,7 @@ MiSans 仅加载实际使用的 400、500 字重，地址集中于 `src/data/sit
 
 Umami 在 UI 入场后异步加载 `https://umami.amoe.cc/script.js`，ID `456b5804-762e-4747-a9b1-c6b82061a177`。本地及自动化验证禁用统计。用户确认暂不迁移 GA4、动态一言和 Mastodon 验证。
 
-保留 `/pay.php*` 到 `/pay.html?from=old_paycode`、`/feed*` 到 `https://donate.tomys.top/?from=old_feed` 的 301，保留 pay.html 的旧付款地址跳转到 `https://web-static.tomys.top/paycode/`、独立 404、ads.txt 和 sitemap.txt。Astro 构建静态生成 `robots.txt`、跨站 `sitemap.xml` index、本站专属 `sitemap-pages.xml` 和 `llms.txt`；本站页面表仅列首页与可索引隐私页。跨站 index 收录已确认有效的 MoeCDN 叶子 sitemap；博客主索引由 `robots.txt` 单独引用，避免在 index 内嵌套另一个 index。跨站提交使用各站已验证的 Google Search Console 网域资源。旧 sitemap.txt 保持原样，不作为 `robots.txt` 中 sitemap 声明。旧服务不在此次重写范围，不删改旧文件列出的外站。
+保留 `/pay.php*` 到 `/pay.html?from=old_paycode`、`/feed*` 到 `https://donate.tomys.top/?from=old_feed` 的 301，保留 pay.html 的旧付款地址跳转到 `https://web-static.tomys.top/paycode/`、独立 404、ads.txt 和 sitemap.txt。Astro 构建静态生成 `robots.txt`、跨站 `sitemap.xml` index、本站专属 `sitemap-pages.xml` 和 `llms.txt`；本站页面表仅列首页与可索引隐私页。跨站 index 收录 MoeCDN、UptimePage、Donate、遇健我、NaiList、甘肃奶龙大学和 MoeURL 的直接 sitemap；博客主索引由 `robots.txt` 单独引用，避免在 index 内嵌套另一个 index。跨站提交使用各站已验证的 Google Search Console 网域资源。旧 sitemap.txt 保持原样，不作为 `robots.txt` 中 sitemap 声明。旧服务不在此次重写范围，不删改旧文件列出的外站。
 
 EdgeOne Makers 用根目录配置声明安装、构建、输出和 Node 版本。CI 覆盖格式、类型、单元、构建、浏览器功能/视觉与静态产物检查。使用锁文件和最小权限；不提交秘密，也不凭空创建部署凭据。
 
