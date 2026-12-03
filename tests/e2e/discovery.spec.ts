@@ -35,6 +35,7 @@ test('publishes truthful crawler discovery files and site-specific sitemap route
     'GPTBot',
     'ChatGPT-User',
     'ClaudeBot',
+    'Google-Extended',
     'Claude-SearchBot',
     'Claude-User',
     'PerplexityBot',

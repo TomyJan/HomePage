@@ -93,6 +93,8 @@ export function createRobotsTxt(site: URL) {
     'Allow: /',
     'User-agent: ClaudeBot',
     'Allow: /',
+    'User-agent: Google-Extended',
+    'Allow: /',
     '',
     '# User-triggered fetchers are separate; providers may apply robots.txt differently.',
     'User-agent: ChatGPT-User',
