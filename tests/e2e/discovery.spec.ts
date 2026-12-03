@@ -24,10 +24,7 @@ test('publishes truthful crawler discovery files and site-specific sitemap route
   expect(robotsText).toContain('User-agent: *\nAllow: /');
   expect(robotsText).not.toMatch(/^Disallow:/m);
   expect(robotsText).toContain('Sitemap: https://www.tomys.top/sitemap.xml');
-  expect(robotsText.match(/^Sitemap:/gm)).toHaveLength(2);
-  expect(robotsText).toContain(
-    'Sitemap: https://blog.tomys.top/sitemap_index.xml',
-  );
+  expect(robotsText.match(/^Sitemap:/gm)).toHaveLength(1);
   for (const crawler of [
     'Googlebot',
     'Bingbot',
@@ -67,16 +64,7 @@ test('publishes truthful crawler discovery files and site-specific sitemap route
   }, sitemapText);
   expect(sitemapData.parserError).toBeNull();
   expect(sitemapData.root).toBe('sitemapindex');
-  expect(sitemapData.urls).toEqual([
-    'https://www.tomys.top/sitemap-pages.xml',
-    'https://cdn.amoe.cc/sitemap.xml',
-    'https://status.tomys.top/sitemap.xml',
-    'https://donate.tomys.top/sitemap.xml',
-    'https://yujian.me/sitemap.xml',
-    'https://nai.amoe.cc/sitemap.xml',
-    'https://xn--psszg58cy52cu6lj57b.com/sitemap.xml',
-    'https://zi5.cc/sitemap.xml',
-  ]);
+  expect(sitemapData.urls).toEqual(['https://www.tomys.top/sitemap-pages.xml']);
   expect(sitemapText).not.toMatch(/<lastmod>/);
 
   expect(sitemapPages.status()).toBe(200);
@@ -149,13 +137,10 @@ test('publishes truthful crawler discovery files and site-specific sitemap route
   expect(llmsText).toContain(
     '[甘肃奶龙大学](https://xn--psszg58cy52cu6lj57b.com/)',
   );
-  expect(llmsText).toContain('[MoeURL 站点地图](https://zi5.cc/sitemap.xml)');
   expect(llmsText).toContain(
-    '[博客站点地图](https://blog.tomys.top/sitemap_index.xml)',
+    '[sitemap.xml](https://www.tomys.top/sitemap.xml)',
   );
-  expect(llmsText).toContain(
-    '[MoeCDN 站点地图](https://cdn.amoe.cc/sitemap.xml)',
-  );
+  expect(llmsText).not.toContain('站点地图](https://');
   expect(llmsText).toContain('[TomyJan API](https://api.tomys.top/)');
   expect(llmsText).toContain('[GitHub](https://github.com/TomyJan)');
   expect(llmsText).not.toContain('localhost');

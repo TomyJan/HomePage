@@ -36,11 +36,11 @@ beforeEach(() => {
     writeFileSync(join(archive, 'dist', name), 'fixture');
   writeFileSync(
     join(archive, 'dist', 'robots.txt'),
-    'User-agent: *\nAllow: /\nSitemap: https://www.tomys.top/sitemap.xml\nSitemap: https://blog.tomys.top/sitemap_index.xml\n',
+    'User-agent: *\nAllow: /\nSitemap: https://www.tomys.top/sitemap.xml\n',
   );
   writeFileSync(
     join(archive, 'dist', 'sitemap.xml'),
-    '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://www.tomys.top/sitemap-pages.xml</loc></sitemap><sitemap><loc>https://cdn.amoe.cc/sitemap.xml</loc></sitemap><sitemap><loc>https://status.tomys.top/sitemap.xml</loc></sitemap><sitemap><loc>https://donate.tomys.top/sitemap.xml</loc></sitemap><sitemap><loc>https://yujian.me/sitemap.xml</loc></sitemap><sitemap><loc>https://nai.amoe.cc/sitemap.xml</loc></sitemap><sitemap><loc>https://xn--psszg58cy52cu6lj57b.com/sitemap.xml</loc></sitemap><sitemap><loc>https://zi5.cc/sitemap.xml</loc></sitemap></sitemapindex>',
+    '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://www.tomys.top/sitemap-pages.xml</loc></sitemap></sitemapindex>',
   );
   writeFileSync(
     join(archive, 'dist', 'sitemap-pages.xml'),
@@ -48,7 +48,7 @@ beforeEach(() => {
   );
   writeFileSync(
     join(archive, 'dist', 'llms.txt'),
-    '# 荼蘼 TomyJan\n\n[隐私政策](https://www.tomys.top/privacy.html)\n[博客](https://blog.tomys.top/)\n[TomyJan API](https://api.tomys.top/)\n[服务状态](https://status.tomys.top/)\n[Donate](https://donate.tomys.top/)\n[遇健我](https://yujian.me/)\n[NaiList](https://nai.amoe.cc/)\n[甘肃奶龙大学](https://xn--psszg58cy52cu6lj57b.com/)\n[博客站点地图](https://blog.tomys.top/sitemap_index.xml)\n[MoeCDN 站点地图](https://cdn.amoe.cc/sitemap.xml)\n[MoeURL 站点地图](https://zi5.cc/sitemap.xml)\n',
+    '# 荼蘼 TomyJan\n\n[隐私政策](https://www.tomys.top/privacy.html)\n[博客](https://blog.tomys.top/)\n[TomyJan API](https://api.tomys.top/)\n[服务状态](https://status.tomys.top/)\n[Donate](https://donate.tomys.top/)\n[遇健我](https://yujian.me/)\n[NaiList](https://nai.amoe.cc/)\n[甘肃奶龙大学](https://xn--psszg58cy52cu6lj57b.com/)\n[sitemap.xml](https://www.tomys.top/sitemap.xml)\n',
   );
   writeFileSync(
     join(archive, 'dist/index.html'),

@@ -20,53 +20,6 @@ export const privacyMetadata = {
     'TomyJan 个人主页隐私政策，说明网站访问、隐私提示及相关信息的使用与保护方式。',
 };
 
-// Cross-site sitemap submission requires verified ownership of each listed host.
-// Keep direct sitemap files separate from a site's own sitemap index: sitemap
-// indexes cannot contain another sitemap index.
-export const crossSiteSitemaps = [
-  {
-    site: 'MoeCDN',
-    sitemaps: ['https://cdn.amoe.cc/sitemap.xml'],
-  },
-  {
-    site: 'UptimePage',
-    sitemaps: ['https://status.tomys.top/sitemap.xml'],
-  },
-  {
-    site: 'Donate',
-    sitemaps: ['https://donate.tomys.top/sitemap.xml'],
-  },
-  {
-    site: '遇健我',
-    sitemaps: ['https://yujian.me/sitemap.xml'],
-  },
-  {
-    site: 'NaiList',
-    sitemaps: ['https://nai.amoe.cc/sitemap.xml'],
-  },
-  {
-    site: '甘肃奶龙大学',
-    sitemaps: ['https://xn--psszg58cy52cu6lj57b.com/sitemap.xml'],
-  },
-  {
-    site: 'MoeURL',
-    sitemaps: ['https://zi5.cc/sitemap.xml'],
-  },
-] as const;
-
-// robots.txt may point to a verified site's own sitemap index. This keeps the
-// blog's complete, maintained list discoverable without nesting it in ours.
-export const crossSiteSitemapIndexes = [
-  {
-    site: '博客',
-    sitemap: 'https://blog.tomys.top/sitemap_index.xml',
-  },
-] as const;
-
-export const crossSiteSitemapSubmission = {
-  enabled: true,
-};
-
 export const llmsMetadata = {
   overview:
     '这里是 TomyJan 的个人主页，集中展示个人简介、正在维护的在线服务、博客入口和联系渠道。主页提供首页介绍、服务导航、文章列表与媒体背景控制；服务的实时状态、可用功能及使用条件以各服务页面为准。',

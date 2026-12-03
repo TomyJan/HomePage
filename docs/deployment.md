@@ -27,7 +27,7 @@
 | `/llms.txt`                | 构建生成，按站点数据提供首页、博客、服务、联系与站点地图入口                 |
 | `/ads.txt`、`/sitemap.txt` | 保留旧内容；sitemap.txt 是旧版跨站点链接清单，不在 robots.txt 中声明         |
 
-`/sitemap.xml` 的直接跨站引用目前只适用于已在同一 Google Search Console 账号中验证的网域资源；在 Search Console 提交该 index。当前直接清单覆盖 MoeCDN、UptimePage、Donate、遇健我、NaiList、甘肃奶龙大学和 MoeURL。博客自己的主索引通过本站 `robots.txt` 单独声明，避免把 sitemap index 嵌套进本站 index；新增服务站点前先确认其 sitemap 返回真实 XML。若外站尚未部署最新生成文件，主站索引会先反映代码约定，生产冒烟需在对应站点发布后复测。
+本站 `/sitemap.xml` 只引用本站的 sitemap-pages.xml。根据 Sitemap 协议，robots.txt 和 sitemap 默认按主机生效；未经明确的跨站提交和所有权验证，不把其他站点的 sitemap 写入本站文件。其他服务站点各自发布并声明自己的 robots.txt、sitemap.xml 和 llms.txt；主站只通过普通导航链接介绍它们。若某站启用跨站提交，应单独完成平台验证并在对应站点文档中记录，不在本项目默认配置中开启。
 
 `/_astro/*` 为构建指纹资源，缓存一年并标记 immutable。其他资源沿用平台策略。响应带 `nosniff` 和 `strict-origin-when-cross-origin`。不禁止 iframe，因为原域名判断明确支持嵌入情形。
 
