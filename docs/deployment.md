@@ -21,13 +21,12 @@
 | `/feed*`                   | 301 到 `https://donate.tomys.top/?from=old_feed`                             |
 | `/pay.html`                | 5 秒后到旧收款码新地址 `https://web-static.tomys.top/paycode/`，提供直接链接 |
 | 不存在的路径               | 独立 `404.html`，返回首页入口                                                |
-| `/robots.txt`              | 构建生成，允许访问公开页面，并声明本站 sitemap 与博客主索引                  |
-| `/sitemap.xml`             | 构建生成的 sitemap index，包含本站页面表和 MoeCDN 有效子 sitemap             |
-| `/sitemap-pages.xml`       | 仅含本站首页与可索引的隐私政策页                                             |
+| `/robots.txt`              | 构建生成，允许访问公开页面，并声明本站 sitemap                               |
+| `/sitemap.xml`             | 构建生成的本站 URL 清单，直接包含首页和可索引隐私政策页                      |
 | `/llms.txt`                | 构建生成，按站点数据提供首页、博客、服务、联系与站点地图入口                 |
 | `/ads.txt`、`/sitemap.txt` | 保留旧内容；sitemap.txt 是旧版跨站点链接清单，不在 robots.txt 中声明         |
 
-本站 `/sitemap.xml` 只引用本站的 sitemap-pages.xml。根据 Sitemap 协议，robots.txt 和 sitemap 默认按主机生效；未经明确的跨站提交和所有权验证，不把其他站点的 sitemap 写入本站文件。其他服务站点各自发布并声明自己的 robots.txt、sitemap.xml 和 llms.txt；主站只通过普通导航链接介绍它们。若某站启用跨站提交，应单独完成平台验证并在对应站点文档中记录，不在本项目默认配置中开启。
+本站 `/sitemap.xml` 直接列出本站公开 URL。根据 Sitemap 协议，robots.txt 和 sitemap 默认按主机生效；未经明确的跨站提交和所有权验证，不把其他站点的 sitemap 写入本站文件。其他服务站点各自发布并声明自己的 robots.txt、sitemap.xml 和 llms.txt；主站只通过普通导航链接介绍它们。
 
 `/_astro/*` 为构建指纹资源，缓存一年并标记 immutable。其他资源沿用平台策略。响应带 `nosniff` 和 `strict-origin-when-cross-origin`。不禁止 iframe，因为原域名判断明确支持嵌入情形。
 

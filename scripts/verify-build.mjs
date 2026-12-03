@@ -14,7 +14,6 @@ for (const file of [
   'sitemap.txt',
   'robots.txt',
   'sitemap.xml',
-  'sitemap-pages.xml',
   'llms.txt',
 ])
   assert((await stat(`dist/${file}`)).isFile(), `Missing ${file}`);
@@ -22,22 +21,14 @@ const robots = await readFile('dist/robots.txt', 'utf8');
 assert(robots.includes('Sitemap: https://www.tomys.top/sitemap.xml'));
 assert.equal((robots.match(/^Sitemap:/gm) || []).length, 1);
 assert(!robots.includes('Sitemap: https://www.tomys.top/sitemap.txt'));
-const sitemapIndex = await readFile('dist/sitemap.xml', 'utf8');
-assert(sitemapIndex.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
-assert(sitemapIndex.includes('<sitemapindex '));
-const sitemapLocations = Array.from(
-  sitemapIndex.matchAll(/<loc>(.*?)<\/loc>/g),
-  (match) => match[1],
-);
-assert.deepEqual(sitemapLocations, ['https://www.tomys.top/sitemap-pages.xml']);
-assert(!sitemapIndex.includes('<lastmod>'));
-const sitemapPages = await readFile('dist/sitemap-pages.xml', 'utf8');
-assert(sitemapPages.includes('<urlset '));
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+assert(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
+assert(sitemap.includes('<urlset '));
 assert.deepEqual(
-  Array.from(sitemapPages.matchAll(/<loc>(.*?)<\/loc>/g), (match) => match[1]),
+  Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (match) => match[1]),
   ['https://www.tomys.top/', 'https://www.tomys.top/privacy.html'],
 );
-assert(!sitemapPages.includes('<lastmod>'));
+assert(!sitemap.includes('<lastmod>'));
 const llms = await readFile('dist/llms.txt', 'utf8');
 assert(llms.startsWith('# 荼蘼 TomyJan\n'));
 assert(llms.includes('[隐私政策](https://www.tomys.top/privacy.html)'));

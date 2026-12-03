@@ -40,10 +40,6 @@ beforeEach(() => {
   );
   writeFileSync(
     join(archive, 'dist', 'sitemap.xml'),
-    '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://www.tomys.top/sitemap-pages.xml</loc></sitemap></sitemapindex>',
-  );
-  writeFileSync(
-    join(archive, 'dist', 'sitemap-pages.xml'),
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.tomys.top/</loc></url><url><loc>https://www.tomys.top/privacy.html</loc></url></urlset>',
   );
   writeFileSync(

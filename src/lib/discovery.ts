@@ -41,7 +41,7 @@ export function requireSite(site: URL | undefined): URL {
   return site;
 }
 
-export function createSitemapPages(site: URL) {
+export function createSitemap(site: URL) {
   const entries = indexablePages
     .map(
       ({ path }) =>
@@ -49,17 +49,6 @@ export function createSitemapPages(site: URL) {
     )
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
-}
-
-export function createSitemapIndex(site: URL) {
-  const locations = [absoluteUrl(site, '/sitemap-pages.xml')];
-  const entries = locations
-    .map(
-      (location) =>
-        `  <sitemap>\n    <loc>${escapeXml(location)}</loc>\n  </sitemap>`,
-    )
-    .join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>\n`;
 }
 
 export function createRobotsTxt(site: URL) {
