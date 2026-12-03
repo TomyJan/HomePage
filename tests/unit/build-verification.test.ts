@@ -36,10 +36,14 @@ beforeEach(() => {
     writeFileSync(join(archive, 'dist', name), 'fixture');
   writeFileSync(
     join(archive, 'dist', 'robots.txt'),
-    'User-agent: *\nAllow: /\nSitemap: https://www.tomys.top/sitemap.xml\n',
+    'User-agent: *\nAllow: /\nSitemap: https://www.tomys.top/sitemap.xml\nSitemap: https://blog.tomys.top/sitemap_index.xml\nSitemap: https://status.tomys.top/sitemap.xml\nSitemap: https://donate.tomys.top/sitemap.xml\nSitemap: https://cdn.amoe.cc/sitemap.xml\nSitemap: https://zi5.cc/sitemap.xml\nSitemap: https://nai.amoe.cc/sitemap.xml\n',
   );
   writeFileSync(
     join(archive, 'dist', 'sitemap.xml'),
+    '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://www.tomys.top/sitemap-pages.xml</loc></sitemap><sitemap><loc>https://blog.tomys.top/sitemap_index.xml</loc></sitemap><sitemap><loc>https://status.tomys.top/sitemap.xml</loc></sitemap><sitemap><loc>https://donate.tomys.top/sitemap.xml</loc></sitemap><sitemap><loc>https://cdn.amoe.cc/sitemap.xml</loc></sitemap><sitemap><loc>https://zi5.cc/sitemap.xml</loc></sitemap><sitemap><loc>https://nai.amoe.cc/sitemap.xml</loc></sitemap></sitemapindex>',
+  );
+  writeFileSync(
+    join(archive, 'dist', 'sitemap-pages.xml'),
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.tomys.top/</loc></url><url><loc>https://www.tomys.top/privacy.html</loc></url></urlset>',
   );
   writeFileSync(

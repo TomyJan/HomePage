@@ -4,10 +4,11 @@ test('publishes truthful crawler discovery files and site-specific sitemap route
   page,
   request,
 }) => {
-  const [robots, sitemap, llms, home, privacy, missing, payment] =
+  const [robots, sitemap, sitemapPages, llms, home, privacy, missing, payment] =
     await Promise.all([
       request.get('/robots.txt'),
       request.get('/sitemap.xml'),
+      request.get('/sitemap-pages.xml'),
       request.get('/llms.txt'),
       request.get('/'),
       request.get('/privacy.html'),
@@ -23,7 +24,16 @@ test('publishes truthful crawler discovery files and site-specific sitemap route
   expect(robotsText).toContain('User-agent: *\nAllow: /');
   expect(robotsText).not.toMatch(/^Disallow:/m);
   expect(robotsText).toContain('Sitemap: https://www.tomys.top/sitemap.xml');
-  expect(robotsText.match(/^Sitemap:/gm)).toHaveLength(1);
+  expect(robotsText.match(/^Sitemap:/gm)).toHaveLength(7);
+  for (const sitemapUrl of [
+    'https://blog.tomys.top/sitemap_index.xml',
+    'https://status.tomys.top/sitemap.xml',
+    'https://donate.tomys.top/sitemap.xml',
+    'https://cdn.amoe.cc/sitemap.xml',
+    'https://zi5.cc/sitemap.xml',
+    'https://nai.amoe.cc/sitemap.xml',
+  ])
+    expect(robotsText).toContain(`Sitemap: ${sitemapUrl}`);
   for (const crawler of [
     'Googlebot',
     'Bingbot',
@@ -62,12 +72,45 @@ test('publishes truthful crawler discovery files and site-specific sitemap route
     };
   }, sitemapText);
   expect(sitemapData.parserError).toBeNull();
-  expect(sitemapData.root).toBe('urlset');
+  expect(sitemapData.root).toBe('sitemapindex');
   expect(sitemapData.urls).toEqual([
+    'https://www.tomys.top/sitemap-pages.xml',
+    'https://blog.tomys.top/sitemap_index.xml',
+    'https://status.tomys.top/sitemap.xml',
+    'https://donate.tomys.top/sitemap.xml',
+    'https://cdn.amoe.cc/sitemap.xml',
+    'https://zi5.cc/sitemap.xml',
+    'https://nai.amoe.cc/sitemap.xml',
+  ]);
+  expect(sitemapText).not.toMatch(/<lastmod>/);
+
+  expect(sitemapPages.status()).toBe(200);
+  expect(sitemapPages.headers()['content-type']).toMatch(
+    /^(?:application|text)\/xml;\s*charset=utf-8$/i,
+  );
+  const sitemapPagesData = await page.evaluate(
+    async (xml) => {
+      const document = new DOMParser().parseFromString(xml, 'application/xml');
+      return {
+        parserError: document.querySelector('parsererror')?.textContent ?? null,
+        root: document.documentElement.localName,
+        urls: Array.from(
+          document.getElementsByTagNameNS(
+            'http://www.sitemaps.org/schemas/sitemap/0.9',
+            'loc',
+          ),
+          (element) => element.textContent,
+        ),
+      };
+    },
+    await sitemapPages.text(),
+  );
+  expect(sitemapPagesData.parserError).toBeNull();
+  expect(sitemapPagesData.root).toBe('urlset');
+  expect(sitemapPagesData.urls).toEqual([
     'https://www.tomys.top/',
     'https://www.tomys.top/privacy.html',
   ]);
-  expect(sitemapText).not.toMatch(/<lastmod>/);
 
   expect(llms.status()).toBe(200);
   expect(llms.headers()['content-type']).toMatch(
@@ -156,7 +199,7 @@ test('publishes truthful crawler discovery files and site-specific sitemap route
   expect((await missing.text()).toLowerCase()).toContain('noindex');
   expect(payment.status()).toBe(200);
   expect((await payment.text()).toLowerCase()).toContain('noindex');
-  expect(sitemapData.urls).not.toContain('https://www.tomys.top/pay.html');
+  expect(sitemapPagesData.urls).not.toContain('https://www.tomys.top/pay.html');
   expect(llmsText).not.toContain('not-a-real-page');
 
   for (const userAgent of [

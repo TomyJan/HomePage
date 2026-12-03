@@ -26,7 +26,7 @@
 | `/llms.txt`                | 构建生成，按站点数据提供首页、博客、服务、联系与站点地图入口                 |
 | `/ads.txt`、`/sitemap.txt` | 保留旧内容；sitemap.txt 是旧版跨站点链接清单，不在 robots.txt 中声明         |
 
-本站 `/sitemap.xml` 直接列出本站公开 URL。根据 Sitemap 协议，robots.txt 和 sitemap 默认按主机生效；未经明确的跨站提交和所有权验证，不把其他站点的 sitemap 写入本站文件。其他服务站点各自发布并声明自己的 robots.txt、sitemap.xml 和 llms.txt；主站只通过普通导航链接介绍它们。
+本站 `/sitemap.xml` 是 sitemap index，包含本站 `sitemap-pages.xml` 以及已明确配置的博客、状态、Donate、MoeCDN、MoeURL、NaiList sitemap。根据 Sitemap 协议，跨 host 提交需要对应的所有权验证；这份清单只维护用户明确指定的入口，不自动扩展到其他服务。其他服务站点各自发布并声明自己的 robots.txt、sitemap.xml 和 llms.txt。
 
 `/_astro/*` 为构建指纹资源，缓存一年并标记 immutable。其他资源沿用平台策略。响应带 `nosniff` 和 `strict-origin-when-cross-origin`。不禁止 iframe，因为原域名判断明确支持嵌入情形。
 

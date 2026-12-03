@@ -14,21 +14,46 @@ for (const file of [
   'sitemap.txt',
   'robots.txt',
   'sitemap.xml',
+  'sitemap-pages.xml',
   'llms.txt',
 ])
   assert((await stat(`dist/${file}`)).isFile(), `Missing ${file}`);
 const robots = await readFile('dist/robots.txt', 'utf8');
 assert(robots.includes('Sitemap: https://www.tomys.top/sitemap.xml'));
-assert.equal((robots.match(/^Sitemap:/gm) || []).length, 1);
+assert.equal((robots.match(/^Sitemap:/gm) || []).length, 7);
 assert(!robots.includes('Sitemap: https://www.tomys.top/sitemap.txt'));
+for (const sitemapUrl of [
+  'https://blog.tomys.top/sitemap_index.xml',
+  'https://status.tomys.top/sitemap.xml',
+  'https://donate.tomys.top/sitemap.xml',
+  'https://cdn.amoe.cc/sitemap.xml',
+  'https://zi5.cc/sitemap.xml',
+  'https://nai.amoe.cc/sitemap.xml',
+])
+  assert(robots.includes(`Sitemap: ${sitemapUrl}`));
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 assert(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
-assert(sitemap.includes('<urlset '));
+assert(sitemap.includes('<sitemapindex '));
 assert.deepEqual(
   Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (match) => match[1]),
-  ['https://www.tomys.top/', 'https://www.tomys.top/privacy.html'],
+  [
+    'https://www.tomys.top/sitemap-pages.xml',
+    'https://blog.tomys.top/sitemap_index.xml',
+    'https://status.tomys.top/sitemap.xml',
+    'https://donate.tomys.top/sitemap.xml',
+    'https://cdn.amoe.cc/sitemap.xml',
+    'https://zi5.cc/sitemap.xml',
+    'https://nai.amoe.cc/sitemap.xml',
+  ],
 );
 assert(!sitemap.includes('<lastmod>'));
+const sitemapPages = await readFile('dist/sitemap-pages.xml', 'utf8');
+assert(sitemapPages.includes('<urlset '));
+assert.deepEqual(
+  Array.from(sitemapPages.matchAll(/<loc>(.*?)<\/loc>/g), (match) => match[1]),
+  ['https://www.tomys.top/', 'https://www.tomys.top/privacy.html'],
+);
+assert(!sitemapPages.includes('<lastmod>'));
 const llms = await readFile('dist/llms.txt', 'utf8');
 assert(llms.startsWith('# 荼蘼 TomyJan\n'));
 assert(llms.includes('[隐私政策](https://www.tomys.top/privacy.html)'));

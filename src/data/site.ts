@@ -20,6 +20,17 @@ export const privacyMetadata = {
     'TomyJan 个人主页隐私政策，说明网站访问、隐私提示及相关信息的使用与保护方式。',
 };
 
+// Explicitly requested cross-site sitemap submission targets. These hosts are
+// listed only when the corresponding cross-site ownership verification exists.
+export const crossSiteSitemaps = [
+  'https://blog.tomys.top/sitemap_index.xml',
+  'https://status.tomys.top/sitemap.xml',
+  'https://donate.tomys.top/sitemap.xml',
+  'https://cdn.amoe.cc/sitemap.xml',
+  'https://zi5.cc/sitemap.xml',
+  'https://nai.amoe.cc/sitemap.xml',
+] as const;
+
 export const llmsMetadata = {
   overview:
     '这里是 TomyJan 的个人主页，集中展示个人简介、正在维护的在线服务、博客入口和联系渠道。主页提供首页介绍、服务导航、文章列表与媒体背景控制；服务的实时状态、可用功能及使用条件以各服务页面为准。',
