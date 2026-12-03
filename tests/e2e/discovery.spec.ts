@@ -29,6 +29,8 @@ test('publishes truthful crawler discovery files and site-specific sitemap route
     'Sitemap: https://blog.tomys.top/sitemap_index.xml',
   );
   for (const crawler of [
+    'Googlebot',
+    'Bingbot',
     'OAI-SearchBot',
     'GPTBot',
     'ChatGPT-User',
