@@ -4,7 +4,7 @@
 
 本项目只发布 `dist/` 静态文件，不需要适配器、云函数、服务端环境或部署密钥。
 
-1. 在 EdgeOne Makers 导入 `TomyJan/HomePage`，选择生产分支 `master`，根目录为仓库根。
+1. 在 EdgeOne Makers 导入 `TomyJans/HomePage`，选择生产分支 `master`，根目录为仓库根。
 2. 根目录 `edgeone.json` 指定平台已提供的 Node.js 24.18.0、pnpm 冻结安装、构建命令和输出 `dist`。`.nvmrc` 与该版本一致，CI 验证同一部署版本。
 3. 配置正式域名并检查部署日志。构建来自 Git checkout 时自动携带提交版本；源码压缩包没有 `.git` 时设置 `SITE_REVISION` 为源提交完整 SHA，并在构建和产物校验时使用同一环境变量。版本解析规则由 `src/lib/version.ts` 统一维护。
 4. 预览域名通常属于未知域名，将展示未知域名提示；正式备案按浏览器实际域名独立匹配，见最终规格。

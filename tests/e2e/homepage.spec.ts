@@ -11,6 +11,14 @@ import {
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
+test('commit link points to the current repository', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.commit-link')).toHaveAttribute(
+    'href',
+    /^https:\/\/github\.com\/TomyJans\/HomePage\/commit\/[0-9a-f]{40}$/,
+  );
+});
+
 test('boot defers panel geometry reads until the loading shell is released', async ({
   page,
 }) => {
